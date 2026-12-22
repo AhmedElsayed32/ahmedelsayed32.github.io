@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="assets/logo-a.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -35,6 +35,11 @@
       --shadow-glow-purple: 0 16px 45px rgba(45, 10, 95, 0.42);
     }
 
+    html[dir="rtl"] {
+      --font-display: 'Cairo', sans-serif;
+      --font-body: 'Cairo', sans-serif;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -45,6 +50,8 @@
       scroll-behavior: smooth;
       font-size: 16px;
       background-color: var(--bg-mid-violet);
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -57,6 +64,7 @@
         linear-gradient(160deg, #5A2FA3 0%, #482287 48%, #5F31AB 100%);
       background-attachment: fixed;
       overflow-x: hidden;
+      max-width: 100%;
       min-height: 100vh;
       line-height: 1.6;
     }
@@ -82,6 +90,11 @@
       text-decoration: none;
     }
 
+    main {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
     .container {
       width: min(1280px, 92%);
       margin: 0 auto;
@@ -92,6 +105,118 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* ============================================================
+       RTL TYPOGRAPHY & ALIGNMENT REFINEMENTS
+    ============================================================ */
+    html[dir="rtl"] body,
+    html[dir="rtl"] .nav-brand-name,
+    html[dir="rtl"] .nav-brand-role,
+    html[dir="rtl"] .eyebrow-pill,
+    html[dir="rtl"] .hero-title,
+    html[dir="rtl"] .section-title,
+    html[dir="rtl"] .btn-primary,
+    html[dir="rtl"] .btn-glass,
+    html[dir="rtl"] .scroll-hint,
+    html[dir="rtl"] .drag-badge,
+    html[dir="rtl"] .video-sound-btn,
+    html[dir="rtl"] .replay-scene-btn,
+    html[dir="rtl"] .stat-label,
+    html[dir="rtl"] .service-num,
+    html[dir="rtl"] .tunnel-meta-cat,
+    html[dir="rtl"] .tunnel-board-overlay small,
+    html[dir="rtl"] .project-cat-tag,
+    html[dir="rtl"] .video-badge,
+    html[dir="rtl"] .lightbox-title-meta,
+    html[dir="rtl"] .contact-headline,
+    html[dir="rtl"] .mobile-drawer a {
+      letter-spacing: 0 !important;
+      text-transform: none;
+    }
+
+    html[dir="rtl"] .hero-title,
+    html[dir="rtl"] .section-title,
+    html[dir="rtl"] .contact-headline,
+    html[dir="rtl"] .tunnel-meta-title,
+    html[dir="rtl"] .lightbox-header h2 {
+      line-height: 1.2;
+    }
+
+    html[dir="rtl"] .nav-brand-text {
+      line-height: 1.25;
+    }
+
+    html[dir="rtl"] .nav-links a::after {
+      transform-origin: left;
+    }
+
+    html[dir="rtl"] .nav-links a:hover::after {
+      transform-origin: right;
+    }
+
+    html[dir="rtl"] .rooster-speech-bubble {
+      left: auto;
+      right: 10px;
+      border-radius: 18px 18px 4px 18px;
+    }
+
+    html[dir="rtl"] .hero-sound-btn {
+      left: auto;
+      right: 12px;
+    }
+
+    html[dir="rtl"] .drag-badge {
+      right: auto;
+      left: 12px;
+    }
+
+    html[dir="rtl"] .portrait-controls {
+      right: auto;
+      left: 16px;
+      justify-content: flex-start;
+    }
+
+    html[dir="rtl"] .tunnel-sound-btn {
+      right: auto;
+      left: 24px;
+    }
+
+    html[dir="rtl"] .project-cat-tag {
+      left: auto;
+      right: 14px;
+    }
+
+    html[dir="rtl"] .video-badge {
+      right: auto;
+      left: 14px;
+    }
+
+    html[dir="rtl"] .footer-rooster-wrap {
+      left: auto;
+      right: 41%;
+    }
+
+    html[dir="rtl"] #peeking-rooster {
+      right: auto;
+      left: -140px;
+      transform: scaleX(-1) rotate(-32deg);
+      transition: left 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s ease;
+    }
+
+    html[dir="rtl"] #peeking-rooster.peek {
+      right: auto;
+      left: -18px;
+    }
+
+    html[dir="rtl"] #peeking-rooster:hover {
+      transform: scaleX(-1) rotate(-18deg) scale(1.12);
     }
 
     /* ============================================================
@@ -209,13 +334,13 @@
 
     /* ============================================================
        FULLSCREEN CINEMATIC INTRO (Rooster_Painting_Logo_Animation)
-       Video positioned cleanly above a single-row bottom action bar
     ============================================================ */
     #intro-overlay {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       z-index: 9500;
       background: #000000;
       display: flex;
@@ -372,12 +497,14 @@
       align-items: center;
       gap: 12px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .nav-brand-icon {
       width: 44px;
       height: 44px;
       object-fit: contain;
+      flex-shrink: 0;
       filter: drop-shadow(0 4px 12px rgba(255, 115, 0, 0.35));
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -398,6 +525,7 @@
       font-size: 1.02rem;
       letter-spacing: 0.04em;
       color: var(--pure-white);
+      white-space: nowrap;
     }
 
     .nav-brand-name span {
@@ -412,12 +540,13 @@
       letter-spacing: 0.16em;
       color: var(--white-soft);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
       list-style: none;
     }
 
@@ -428,6 +557,7 @@
       position: relative;
       padding: 6px 2px;
       transition: color 0.2s ease;
+      white-space: nowrap;
     }
 
     .nav-links a::after {
@@ -456,7 +586,33 @@
     .nav-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 194, 51, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--pure-white);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      background: var(--grad-brand);
+      border-color: var(--logo-gold);
+      transform: scale(1.06);
+      box-shadow: 0 6px 20px rgba(255, 98, 0, 0.4);
     }
 
     .audio-btn {
@@ -469,6 +625,7 @@
       display: grid;
       place-items: center;
       transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
     }
 
     .audio-btn.active {
@@ -484,6 +641,7 @@
     .nav-cta {
       padding: 10px 20px;
       font-size: 0.85rem;
+      white-space: nowrap;
     }
 
     .mobile-menu-btn {
@@ -496,19 +654,24 @@
       color: var(--pure-white);
       align-items: center;
       justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
     }
 
     .mobile-drawer {
       position: fixed;
       inset: 0;
-      z-index: 490;
-      background: rgba(58, 22, 118, 0.94);
+      z-index: 495;
+      background: rgba(45, 16, 94, 0.96);
       backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 26px;
+      gap: 20px;
+      padding: 90px 24px 36px;
+      overflow-y: auto;
       opacity: 0;
       visibility: hidden;
       transition: all 0.35s ease;
@@ -519,17 +682,51 @@
       visibility: visible;
     }
 
+    .mobile-drawer-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 194, 51, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--pure-white);
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    html[dir="rtl"] .mobile-drawer-close {
+      right: auto;
+      left: 22px;
+    }
+
     .mobile-drawer a {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: clamp(1.45rem, 6.2vw, 2rem);
       font-weight: 800;
       text-transform: uppercase;
       transition: color 0.2s, transform 0.2s;
+      text-align: center;
     }
 
     .mobile-drawer a:hover {
       color: var(--logo-gold);
-      transform: scale(1.08);
+      transform: scale(1.06);
+    }
+
+    .mobile-drawer-controls {
+      margin-top: 14px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: min(320px, 100%);
     }
 
     /* ============================================================
@@ -570,6 +767,7 @@
       color: var(--pure-white);
       margin-bottom: 22px;
       backdrop-filter: blur(10px);
+      max-width: 100%;
     }
 
     .eyebrow-dot {
@@ -579,6 +777,7 @@
       background: var(--grad-brand);
       box-shadow: 0 0 12px var(--logo-orange);
       animation: pulseGlow 1.6s infinite;
+      flex-shrink: 0;
     }
 
     .hero-title {
@@ -634,6 +833,7 @@
       display: flex;
       justify-content: center;
       padding-top: 6px;
+      flex-shrink: 0;
     }
 
     .scroll-mouse::before {
@@ -691,7 +891,7 @@
     .hero-rooster-wrap {
       position: relative;
       z-index: 5;
-      width: min(700px, 100vw);
+      width: min(700px, 100%);
       touch-action: none;
       will-change: transform;
     }
@@ -752,6 +952,7 @@
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       pointer-events: none;
       z-index: 8;
+      max-width: 85%;
     }
 
     .rooster-speech-bubble.show {
@@ -761,7 +962,6 @@
 
     /* ============================================================
        ABOUT ME: FULL-WIDTH FRAMELESS TRANSPARENT MOTION SCENE
-       Title Above -> Large Frameless Video -> Bio, Stats & Pills Below
     ============================================================ */
     .section-pad {
       padding: 110px 0;
@@ -781,14 +981,13 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.8rem);
       font-weight: 800;
       line-height: 1.02;
       text-transform: uppercase;
       margin-bottom: 16px;
     }
 
-    /* Frameless Full-Width Transparent Stage for Rooster_and_man_animation */
     .portrait-stage-frameless {
       position: relative;
       width: 100%;
@@ -838,6 +1037,7 @@
       text-transform: uppercase;
       backdrop-filter: blur(8px);
       transition: transform 0.2s, background 0.2s;
+      white-space: nowrap;
     }
 
     .replay-scene-btn:hover {
@@ -891,6 +1091,8 @@
       background: var(--grad-text-orange);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      direction: ltr;
+      display: inline-block;
     }
 
     .stat-label {
@@ -1003,7 +1205,7 @@
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.3;
       margin-bottom: 10px;
     }
 
@@ -1132,7 +1334,7 @@
     .tunnel-board-overlay strong {
       font-family: var(--font-display);
       font-size: 0.96rem;
-      line-height: 1.2;
+      line-height: 1.25;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1359,7 +1561,7 @@
       font-size: 1.1rem;
       font-weight: 800;
       text-transform: uppercase;
-      line-height: 1.22;
+      line-height: 1.28;
     }
 
     .project-body p {
@@ -1413,6 +1615,7 @@
       justify-content: space-between;
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       gap: 14px;
+      flex-wrap: wrap;
     }
 
     .lightbox-title-meta {
@@ -1428,6 +1631,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .lb-btn {
@@ -1436,6 +1640,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.1);
       color: var(--pure-white);
+      font-family: var(--font-body);
       font-weight: 700;
       font-size: 0.84rem;
       transition: all 0.2s;
@@ -1530,7 +1735,7 @@
     .contact-banner {
       position: relative;
       border-radius: 38px;
-      padding: clamp(38px, 6vw, 72px);
+      padding: clamp(32px, 6vw, 72px);
       background: linear-gradient(135deg, #FF6200 0%, #FF9400 42%, #7D2AE8 100%);
       border: 2px solid rgba(255, 255, 255, 0.35);
       box-shadow: 0 30px 75px rgba(34, 8, 76, 0.55);
@@ -1548,7 +1753,7 @@
 
     .contact-headline {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      font-size: clamp(2.1rem, 5.2vw, 4.4rem);
       font-weight: 800;
       line-height: 0.96;
       text-transform: uppercase;
@@ -1574,6 +1779,7 @@
       border: 2px solid rgba(255, 255, 255, 0.38);
       box-shadow: 0 14px 36px rgba(38, 6, 84, 0.42);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s;
+      max-width: 100%;
     }
 
     .whatsapp-hero-card:hover {
@@ -1696,6 +1902,13 @@
       75% { transform: translateX(-50%) translateY(-15px) rotate(7deg) scale(1.05, 0.95); }
     }
 
+    @keyframes roosterSprintMobile {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-14px) rotate(-6deg) scale(1.04, 0.96); }
+      50% { transform: translateY(0) rotate(0deg) scale(0.96, 1.04); }
+      75% { transform: translateY(-12px) rotate(6deg) scale(1.04, 0.96); }
+    }
+
     @keyframes floorScroll {
       from { background-position: 0 0; }
       to { background-position: 0 56px; }
@@ -1712,45 +1925,364 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 980px) {
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (TABLET & 100% MOBILE OPTIMIZED)
+    ============================================================ */
+    @media (max-width: 1024px) {
       .nav-links, .nav-cta { display: none; }
       .mobile-menu-btn { display: inline-flex; }
       .hero-grid, .contact-grid {
         grid-template-columns: 1fr;
       }
-      .hero { padding-top: 110px; text-align: center; }
-      .hero-subtitle { margin-left: auto; margin-right: auto; }
-      .hero-cta-row { justify-content: center; }
-      .hero-stage { min-height: 410px; }
-      .orbit-ring-1 { width: 340px; height: 170px; }
-      .orbit-ring-2 { width: 320px; height: 320px; }
-      .tunnel-viewport { height: 550px; }
+      .hero {
+        padding-top: 110px;
+        text-align: center;
+      }
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-cta-row {
+        justify-content: center;
+      }
+      .scroll-hint {
+        justify-content: center;
+      }
+      .hero-stage {
+        min-height: 410px;
+      }
+      .orbit-ring-1 { width: min(360px, 86vw); height: 170px; }
+      .orbit-ring-2 { width: min(330px, 82vw); height: min(330px, 82vw); }
+      .hero-glow-orb { width: min(330px, 82vw); height: min(330px, 82vw); }
+      .tunnel-viewport { height: 560px; }
       .tunnel-board-left { transform: translate3d(-165px, -30px, -60px) rotateY(22deg); }
       .tunnel-board-right { transform: translate3d(165px, -30px, -60px) rotateY(-22deg); }
       .footer-rooster-wrap { display: none; }
     }
 
-    @media (max-width: 600px) {
-      #intro-overlay { padding: 8px 0 68px; }
-      .intro-actions { gap: 6px; bottom: 12px; }
+    @media (max-width: 768px) {
+      .navbar {
+        top: 10px;
+        width: 94%;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .nav-brand {
+        gap: 8px;
+      }
+
+      .nav-brand-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-brand-name {
+        font-size: 0.9rem;
+      }
+
+      .nav-brand-role {
+        font-size: 0.58rem;
+      }
+
+      .navbar .audio-btn {
+        display: none;
+      }
+
+      .lang-btn {
+        height: 38px;
+        padding: 0 12px;
+        font-size: 0.8rem;
+      }
+
+      .mobile-menu-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .section-pad {
+        padding: 72px 0;
+      }
+
+      .tunnel-section {
+        padding: 64px 0 72px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 96px 0 54px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.95rem, 8.2vw, 2.85rem);
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        font-size: clamp(1.75rem, 7.2vw, 2.5rem);
+      }
+
+      .hero-subtitle,
+      .about-bio {
+        font-size: 0.96rem;
+      }
+
+      .hero-cta-row {
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .btn-primary,
+      .btn-glass {
+        padding: 13px 22px;
+        font-size: 0.88rem;
+      }
+
+      .hero-stage {
+        min-height: auto;
+        padding: 16px 0 56px;
+      }
+
+      .hero-rooster-wrap {
+        width: min(360px, 92vw);
+      }
+
+      .hero-sound-btn {
+        left: 4px;
+        bottom: 4px;
+        padding: 7px 12px;
+        font-size: 0.68rem;
+      }
+
+      .drag-badge {
+        right: 4px;
+        bottom: 4px;
+        padding: 7px 12px;
+        font-size: 0.66rem;
+      }
+
+      html[dir="rtl"] .hero-sound-btn {
+        left: auto;
+        right: 4px;
+      }
+
+      html[dir="rtl"] .drag-badge {
+        right: auto;
+        left: 4px;
+      }
+
+      .portrait-stage-frameless {
+        flex-direction: column;
+        margin-bottom: 24px;
+      }
+
+      .portrait-controls,
+      html[dir="rtl"] .portrait-controls {
+        position: static;
+        justify-content: center;
+        margin-top: 12px;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .archive-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      /* Clean stacked 3D Showcase layout on mobile — zero overlaps */
+      .tunnel-viewport {
+        height: auto;
+        min-height: 540px;
+        border-radius: 26px;
+        padding: 62px 16px 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .tunnel-sound-btn {
+        top: 14px;
+        right: 14px;
+        padding: 7px 12px;
+        font-size: 0.68rem;
+      }
+
+      html[dir="rtl"] .tunnel-sound-btn {
+        right: auto;
+        left: 14px;
+      }
+
+      .tunnel-stage {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        transform-style: flat;
+      }
+
+      .tunnel-board-right,
+      .tunnel-board-center {
+        display: none;
+      }
+
+      .tunnel-board-left {
+        position: relative;
+        width: 100%;
+        max-width: 340px;
+        transform: none !important;
+        opacity: 1;
+        margin: 0 auto;
+        padding: 14px;
+      }
+
+      .tunnel-rooster-wrap {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: min(215px, 60vw);
+        margin: -14px auto -12px;
+      }
+
+      .tunnel-rooster-wrap.running {
+        animation: roosterSprintMobile 0.45s ease-in-out 2;
+      }
+
+      .tunnel-hud {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .tunnel-meta-title {
+        font-size: clamp(1.15rem, 5.2vw, 1.5rem);
+        margin-bottom: 12px;
+      }
+
+      .tunnel-nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .tunnel-dots {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        order: 3;
+      }
+
+      .contact-banner {
+        border-radius: 28px;
+        padding: 28px 20px;
+      }
+
+      .contact-headline {
+        font-size: clamp(1.75rem, 7.6vw, 2.5rem);
+      }
+
+      .contact-sub {
+        font-size: 0.94rem;
+      }
+
+      .whatsapp-hero-card {
+        width: 100%;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .social-links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
+
+      #peeking-rooster {
+        width: 72px;
+        bottom: 14%;
+      }
+
+      .lightbox-bar {
+        padding: 12px 14px;
+      }
+
+      .lightbox-content {
+        padding: 22px 14px 44px;
+      }
+
+      .lb-btn {
+        padding: 8px 13px;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #intro-overlay {
+        padding: 10px 0 116px;
+      }
+
+      .intro-actions {
+        flex-wrap: wrap;
+        width: 92vw;
+        gap: 8px;
+        bottom: 12px;
+      }
+
       .intro-actions .btn-primary,
       .intro-actions .btn-glass {
-        padding: 9px 11px;
-        font-size: 0.7rem;
-        gap: 5px;
+        padding: 9px 14px;
+        font-size: 0.75rem;
+        gap: 6px;
       }
-      .stats-row { grid-template-columns: 1fr; }
-      .social-links-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .tunnel-board-left, .tunnel-board-right { display: none; }
-      .tunnel-board-center { width: 84%; transform: translate3d(0, -65px, 0) scale(1); opacity: 1; }
-      .tunnel-rooster-wrap { width: 240px; bottom: 48px; }
-      .hero-sound-btn { left: 6px; bottom: 6px; padding: 6px 11px; font-size: 0.66rem; }
-      .drag-badge { right: 6px; bottom: 6px; padding: 6px 11px; font-size: 0.64rem; }
-      .portrait-controls { bottom: 4px; right: 4px; gap: 6px; }
-      .portrait-controls .video-sound-btn,
-      .replay-scene-btn { padding: 6px 11px; font-size: 0.66rem; }
-      .tunnel-sound-btn { top: 14px; right: 14px; padding: 7px 12px; font-size: 0.66rem; }
+
+      .eyebrow-pill {
+        font-size: 0.68rem;
+        padding: 7px 13px;
+      }
+
+      .scroll-hint {
+        font-size: 0.7rem;
+      }
+
+      .project-body {
+        padding: 16px;
+      }
+
+      .project-body h3 {
+        font-size: 0.98rem;
+      }
+
+      .filter-btn {
+        padding: 9px 15px;
+        font-size: 0.8rem;
+      }
     }
   </style>
 </head>
@@ -1770,10 +2302,9 @@
 
   <!-- ============================================================
        FULLSCREEN INTRO: Rooster_Painting_Logo_Animation
-       All 3 buttons cleanly aligned on ONE single row below the logo & name
   ============================================================ -->
   <div id="intro-overlay">
-    <video id="intro-video" autoplay muted loop playsinline>
+    <video id="intro-video" autoplay muted loop playsinline webkit-playsinline>
       <source src="assets/Rooster_Painting_Logo_Animation.mp4" type="video/mp4" />
       <source src="assets/Rooster_Painting_Logo_Animation.webm" type="video/webm" />
     </video>
@@ -1785,9 +2316,9 @@
         🔇 Unmute Intro Video
       </button>
       <button id="enter-experience-btn" class="btn-primary interactive" type="button">
-        <span>🔊</span> Enter Website
+        <span>🔊</span> <span data-i18n="intro_enter">Enter Website</span>
       </button>
-      <button id="skip-intro-btn" class="btn-glass interactive" type="button">
+      <button id="skip-intro-btn" class="btn-glass interactive" type="button" data-i18n="intro_skip">
         Skip (Muted)
       </button>
     </div>
@@ -1800,32 +2331,45 @@
     <a href="#top" class="nav-brand interactive" data-feather="true">
       <img src="assets/logo-a.png" alt="Ahmed Elsayed Logo A" class="nav-brand-icon" />
       <div class="nav-brand-text">
-        <span class="nav-brand-name">AHMED <span>ELSAYED</span></span>
-        <span class="nav-brand-role">AI Creative Director</span>
+        <span class="nav-brand-name" data-i18n-html="brand_name">AHMED <span>ELSAYED</span></span>
+        <span class="nav-brand-role" data-i18n="brand_role">AI Creative Director</span>
       </div>
     </a>
 
     <ul class="nav-links">
-      <li><a href="#about" class="interactive" data-feather="true">About</a></li>
-      <li><a href="#services" class="interactive" data-feather="true">Services</a></li>
-      <li><a href="#showcase" class="interactive" data-feather="true">3D Showcase</a></li>
-      <li><a href="#projects" class="interactive" data-feather="true">The Files</a></li>
+      <li><a href="#about" class="interactive" data-feather="true" data-i18n="nav_about">About</a></li>
+      <li><a href="#services" class="interactive" data-feather="true" data-i18n="nav_services">Services</a></li>
+      <li><a href="#showcase" class="interactive" data-feather="true" data-i18n="nav_showcase">3D Showcase</a></li>
+      <li><a href="#projects" class="interactive" data-feather="true" data-i18n="nav_projects">The Files</a></li>
     </ul>
 
     <div class="nav-controls">
+      <button id="lang-toggle" class="lang-btn interactive" type="button" aria-label="Switch Language">
+        🌐 <span class="lang-btn-text">عربي</span>
+      </button>
       <button id="toggle-music" class="audio-btn interactive" title="Toggle Brand Music" aria-label="Toggle Brand Music">🎵</button>
       <button id="toggle-sfx" class="audio-btn active interactive" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
-      <a href="#contact" class="btn-primary nav-cta interactive" data-feather="true">Let's Talk</a>
+      <a href="#contact" class="btn-primary nav-cta interactive" data-feather="true" data-i18n="nav_contact">Let's Talk</a>
       <button id="mobile-menu-toggle" class="mobile-menu-btn interactive" aria-label="Open Menu">☰</button>
     </div>
   </header>
 
-  <nav id="mobile-drawer" class="mobile-drawer">
-    <a href="#about" class="mobile-nav-link">About</a>
-    <a href="#services" class="mobile-nav-link">Services</a>
-    <a href="#showcase" class="mobile-nav-link">3D Showcase</a>
-    <a href="#projects" class="mobile-nav-link">The Files</a>
-    <a href="#contact" class="mobile-nav-link">Let's Talk</a>
+  <!-- Full-Screen Mobile Navigation Overlay -->
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <button id="mobile-drawer-close" class="mobile-drawer-close interactive" type="button" aria-label="Close Menu">✕</button>
+    <a href="#about" class="mobile-nav-link" data-i18n="nav_about">About</a>
+    <a href="#services" class="mobile-nav-link" data-i18n="nav_services">Services</a>
+    <a href="#showcase" class="mobile-nav-link" data-i18n="nav_showcase">3D Showcase</a>
+    <a href="#projects" class="mobile-nav-link" data-i18n="nav_projects">The Files</a>
+    <a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Let's Talk</a>
+
+    <div class="mobile-drawer-controls">
+      <button id="mobile-lang-toggle" class="lang-btn interactive" type="button">
+        🌐 <span class="lang-btn-text">عربي</span>
+      </button>
+      <button id="mobile-toggle-music" class="audio-btn interactive" type="button" title="Toggle Brand Music" aria-label="Toggle Brand Music">🎵</button>
+      <button id="mobile-toggle-sfx" class="audio-btn active interactive" type="button" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+    </div>
   </nav>
 
   <!-- ============================================================
@@ -1837,27 +2381,27 @@
         <div>
           <div class="eyebrow-pill">
             <span class="eyebrow-dot"></span>
-            AHMED ELSAYED • AI CREATIVE DIRECTOR
+            <span data-i18n="hero_eyebrow">AHMED ELSAYED • AI CREATIVE DIRECTOR</span>
           </div>
 
           <h1 class="hero-title">
-            <span class="line">AI DRIVEN.</span>
-            <span class="line text-gradient-orange">PURE MOTION.</span>
-            <span class="line">BEYOND REALITY.</span>
+            <span class="line" data-i18n="hero_line1">AI DRIVEN.</span>
+            <span class="line text-gradient-orange" data-i18n="hero_line2">PURE MOTION.</span>
+            <span class="line" data-i18n="hero_line3">BEYOND REALITY.</span>
           </h1>
 
-          <p class="hero-subtitle">
+          <p class="hero-subtitle" data-i18n-html="hero_subtitle">
             Combining <strong>AI Advertising, Cinematic CGI, Motion Graphics & Brand Identity</strong> to craft unforgettable visual experiences for <strong>600+ global clients & brands</strong>. Creative Director at <strong>AMAZING MEDIA</strong>.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#projects" class="btn-primary interactive" data-feather="true">▶ Explore Work</a>
-            <a href="#showcase" class="btn-glass interactive" data-feather="true">✦ 3D Showcase</a>
+            <a href="#projects" class="btn-primary interactive" data-feather="true" data-i18n="hero_cta_work">▶ Explore Work</a>
+            <a href="#showcase" class="btn-glass interactive" data-feather="true" data-i18n="hero_cta_showcase">✦ 3D Showcase</a>
           </div>
 
           <div class="scroll-hint">
             <div class="scroll-mouse"></div>
-            <span>SCROLL TO RUN WITH THE ROOSTER</span>
+            <span data-i18n="hero_scroll">SCROLL TO RUN WITH THE ROOSTER</span>
           </div>
         </div>
 
@@ -1871,7 +2415,7 @@
           </div>
 
           <div class="hero-rooster-wrap interactive" id="hero-rooster">
-            <video id="hero-rooster-video" class="blend-screen-video" autoplay muted loop playsinline>
+            <video id="hero-rooster-video" class="blend-screen-video" autoplay muted loop playsinline webkit-playsinline>
               <source src="assets/Rooster_Disappearing_into_Magical.mp4" type="video/mp4" />
               <source src="assets/Rooster_Disappearing_into_Magical.webm" type="video/webm" />
             </video>
@@ -1882,7 +2426,7 @@
           </button>
 
           <div class="drag-badge">
-            <span>⇄</span> DRAG OR CLICK ME!
+            <span>⇄</span> <span data-i18n="hero_drag">DRAG OR CLICK ME!</span>
           </div>
         </div>
       </div>
@@ -1890,7 +2434,6 @@
 
     <!-- ============================================================
          SECTION 2: ABOUT ME (FULL-WIDTH FRAMELESS Rooster_and_man_animation)
-         Heading Above -> Frameless Full-Width Video -> Bio, Stats & Pills Below
     ============================================================ -->
     <section id="about" class="section-pad">
       <div class="container about-stacked">
@@ -1898,16 +2441,16 @@
         <div class="about-top-header reveal">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot"></span>
-            HELLO, I'M AHMED ELSAYED
+            <span data-i18n="about_eyebrow">HELLO, I'M AHMED ELSAYED</span>
           </div>
-          <h2 class="section-title">
+          <h2 class="section-title" data-i18n-html="about_title">
             AI CREATIVE DIRECTOR & <span class="text-gradient-orange">VISUAL DESIGNER.</span>
           </h2>
         </div>
 
         <!-- Frameless, Transparent, Full-Width Motion Video -->
         <div class="portrait-stage-frameless reveal interactive" id="portrait-stage">
-          <video id="about-motion-video" class="portrait-motion-frameless" autoplay muted loop playsinline>
+          <video id="about-motion-video" class="portrait-motion-frameless" autoplay muted loop playsinline webkit-playsinline>
             <source src="assets/Rooster_and_man_animation.mp4" type="video/mp4" />
             <source src="assets/Rooster_and_man_animation.webm" type="video/webm" />
           </video>
@@ -1916,7 +2459,7 @@
             <button id="about-sound-btn" class="video-sound-btn interactive" type="button">
               🔇 Unmute Video
             </button>
-            <button id="replay-portrait-btn" class="replay-scene-btn interactive" type="button">
+            <button id="replay-portrait-btn" class="replay-scene-btn interactive" type="button" data-i18n="about_replay">
               ↻ Replay Animation
             </button>
           </div>
@@ -1924,34 +2467,34 @@
 
         <!-- Bio, Stats & Highlights Below Video -->
         <div class="about-bottom-content reveal">
-          <p class="about-bio">
+          <p class="about-bio" data-i18n-html="about_bio1">
             I’m an Egyptian AI Creative Director and Multidisciplinary Visual Designer based in Egypt, collaborating remotely with clients, businesses, and brands worldwide — and serving as Creative Director at <strong>AMAZING MEDIA</strong>.
           </p>
-          <p class="about-bio">
+          <p class="about-bio" data-i18n="about_bio2">
             I don't use AI simply to generate visuals. I integrate it into a complete creative workflow — from concept development and visual direction to AI generation, CGI, animation, editing, sound, and final delivery.
           </p>
 
           <div class="stats-row">
             <div class="stat-card interactive" data-feather="true">
               <div class="stat-number" data-count="600">0+</div>
-              <div class="stat-label">Global Clients & Brands</div>
+              <div class="stat-label" data-i18n="stat_clients">Global Clients & Brands</div>
             </div>
             <div class="stat-card interactive" data-feather="true">
               <div class="stat-number" data-count="10">0+</div>
-              <div class="stat-label">Creative Disciplines</div>
+              <div class="stat-label" data-i18n="stat_disciplines">Creative Disciplines</div>
             </div>
             <div class="stat-card interactive" data-feather="true">
               <div class="stat-number">100%</div>
-              <div class="stat-label">Worldwide Remote</div>
+              <div class="stat-label" data-i18n="stat_remote">Worldwide Remote</div>
             </div>
           </div>
 
           <div class="why-pills">
-            <div class="why-pill"><span>✓</span> AI-Powered Production</div>
-            <div class="why-pill"><span>✓</span> Cinematic Storytelling</div>
-            <div class="why-pill"><span>✓</span> Concept to Final Output</div>
-            <div class="why-pill"><span>✓</span> On-Time Delivery</div>
-            <div class="why-pill"><span>✓</span> Worldwide Collaboration</div>
+            <div class="why-pill"><span>✓</span> <bdi data-i18n="pill_1">AI-Powered Production</bdi></div>
+            <div class="why-pill"><span>✓</span> <bdi data-i18n="pill_2">Cinematic Storytelling</bdi></div>
+            <div class="why-pill"><span>✓</span> <bdi data-i18n="pill_3">Concept to Final Output</bdi></div>
+            <div class="why-pill"><span>✓</span> <bdi data-i18n="pill_4">On-Time Delivery</bdi></div>
+            <div class="why-pill"><span>✓</span> <bdi data-i18n="pill_5">Worldwide Collaboration</bdi></div>
           </div>
         </div>
       </div>
@@ -1965,12 +2508,12 @@
         <div class="section-header-center reveal">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot"></span>
-            WHAT I DO
+            <span data-i18n="services_eyebrow">WHAT I DO</span>
           </div>
-          <h2 class="section-title">
+          <h2 class="section-title" data-i18n-html="services_title">
             FULL-SPECTRUM <span class="text-gradient-orange">CREATIVE PRODUCTION.</span>
           </h2>
-          <p class="about-bio" style="margin-left:auto; margin-right:auto;">
+          <p class="about-bio" style="margin-left:auto; margin-right:auto;" data-i18n="services_desc">
             Click any discipline to feel the motion — every project blends strategic creative direction with cutting-edge AI, CGI, and design craft.
           </p>
         </div>
@@ -1988,13 +2531,13 @@
           <div>
             <div class="eyebrow-pill">
               <span class="eyebrow-dot"></span>
-              INTERACTIVE 3D WORLD
+              <span data-i18n="showcase_eyebrow">INTERACTIVE 3D WORLD</span>
             </div>
-            <h2 class="section-title" style="margin-bottom:0;">
+            <h2 class="section-title" style="margin-bottom:0;" data-i18n-html="showcase_title">
               FEATURED <span class="text-gradient-orange">SHOWCASE.</span>
             </h2>
           </div>
-          <p style="max-width:390px; color:var(--white-soft); font-size:0.95rem;">
+          <p style="max-width:390px; color:var(--white-soft); font-size:0.95rem;" data-i18n="showcase_desc">
             Navigate the 3D corridor with the arrows below — watch the animated rooster travel through featured AI commercials, CGI, and brand worlds.
           </p>
         </div>
@@ -2033,7 +2576,7 @@
           </div>
 
           <div class="tunnel-rooster-wrap interactive" id="tunnel-rooster">
-            <video id="tunnel-rooster-video" class="blend-screen-video" autoplay muted loop playsinline>
+            <video id="tunnel-rooster-video" class="blend-screen-video" autoplay muted loop playsinline webkit-playsinline>
               <source src="assets/Rooster_Disappearing_into_Magical.mp4" type="video/mp4" />
               <source src="assets/Rooster_Disappearing_into_Magical.webm" type="video/webm" />
             </video>
@@ -2043,7 +2586,7 @@
             <div>
               <div class="tunnel-meta-cat" id="tunnel-cat">AI COMMERCIALS</div>
               <div class="tunnel-meta-title" id="tunnel-title">CINEMATIC AI CAMPAIGN</div>
-              <button class="btn-primary interactive" id="tunnel-view-btn">View Project</button>
+              <button class="btn-primary interactive" id="tunnel-view-btn" data-i18n="tunnel_view">View Project</button>
             </div>
 
             <div class="tunnel-nav">
@@ -2065,23 +2608,23 @@
           <div>
             <div class="eyebrow-pill">
               <span class="eyebrow-dot"></span>
-              BEHANCE PORTFOLIO ARCHIVE
+              <span data-i18n="archive_eyebrow">BEHANCE PORTFOLIO ARCHIVE</span>
             </div>
-            <h2 class="section-title" style="margin-bottom:0;">
+            <h2 class="section-title" style="margin-bottom:0;" data-i18n-html="archive_title">
               THE <span class="text-gradient-orange">FILES.</span>
             </h2>
           </div>
-          <a href="https://www.behance.net/Ahmed_Elsayed90" target="_blank" rel="noopener" class="btn-glass interactive" data-feather="true">
+          <a href="https://www.behance.net/Ahmed_Elsayed90" target="_blank" rel="noopener" class="btn-glass interactive" data-feather="true" data-i18n="archive_behance">
             Full Behance Profile ↗
           </a>
         </div>
 
         <div class="filter-bar reveal" id="filter-bar">
-          <button class="filter-btn active interactive" data-filter="all">All Projects</button>
-          <button class="filter-btn interactive" data-filter="AI Commercials">AI Commercials</button>
-          <button class="filter-btn interactive" data-filter="CGI & Motion">CGI & Motion</button>
-          <button class="filter-btn interactive" data-filter="Brand Identity">Brand Identity</button>
-          <button class="filter-btn interactive" data-filter="Social Media">Social Media</button>
+          <button class="filter-btn active interactive" data-filter="all" data-i18n="filter_all">All Projects</button>
+          <button class="filter-btn interactive" data-filter="AI Commercials" data-i18n="filter_ai">AI Commercials</button>
+          <button class="filter-btn interactive" data-filter="CGI & Motion" data-i18n="filter_cgi">CGI & Motion</button>
+          <button class="filter-btn interactive" data-filter="Brand Identity" data-i18n="filter_brand">Brand Identity</button>
+          <button class="filter-btn interactive" data-filter="Social Media" data-i18n="filter_social">Social Media</button>
         </div>
 
         <div class="projects-grid" id="projects-grid"></div>
@@ -2098,54 +2641,54 @@
             <div>
               <div class="eyebrow-pill" style="background:rgba(58,10,122,0.55); border-color:rgba(255,255,255,0.45);">
                 <span class="eyebrow-dot"></span>
-                AVAILABLE WORLDWIDE • REMOTE & FREELANCE
+                <span data-i18n="contact_eyebrow">AVAILABLE WORLDWIDE • REMOTE & FREELANCE</span>
               </div>
-              <h2 class="contact-headline">
+              <h2 class="contact-headline" data-i18n-html="contact_headline">
                 LET'S CREATE<br />SOMETHING AMAZING.
               </h2>
-              <p class="contact-sub">
+              <p class="contact-sub" data-i18n="contact_sub">
                 Launching a new brand, promoting a product, or looking for cinematic AI commercials & CGI? Reach out directly on WhatsApp or explore all my platforms.
               </p>
 
               <a href="https://wa.me/201557087762" target="_blank" rel="noopener" class="whatsapp-hero-card interactive" data-feather="true">
                 <span style="font-size:1.9rem;">💬</span>
                 <div>
-                  <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.14em; color:var(--logo-gold); text-transform:uppercase;">Mobile & WhatsApp • @Ahmed_Elsayed90</div>
-                  <div style="font-family:var(--font-display); font-size:1.3rem; font-weight:800;">+20 155 708 7762</div>
+                  <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.14em; color:var(--logo-gold); text-transform:uppercase;" data-i18n="contact_wa_label">Mobile & WhatsApp • @Ahmed_Elsayed90</div>
+                  <div class="ltr-num" style="font-family:var(--font-display); font-size:1.3rem; font-weight:800;">+20 155 708 7762</div>
                 </div>
               </a>
             </div>
 
             <div class="social-links-grid">
               <a href="https://www.behance.net/Ahmed_Elsayed90" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
-                <span>Behance Portfolio</span><span>↗</span>
+                <span data-i18n="soc_behance">Behance Portfolio</span><span>↗</span>
               </a>
               <a href="https://www.facebook.com/amazing.media33/" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
                 <span>AMAZING MEDIA</span><span>↗</span>
               </a>
               <a href="https://www.instagram.com/ahmedelsayeda90/" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
-                <span>Instagram</span><span>↗</span>
+                <span data-i18n="soc_instagram">Instagram</span><span>↗</span>
               </a>
               <a href="https://www.tiktok.com/@ahmedelsayeda90" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
-                <span>TikTok</span><span>↗</span>
+                <span data-i18n="soc_tiktok">TikTok</span><span>↗</span>
               </a>
               <a href="https://www.linkedin.com/in/ahmedelsayeda90/" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
-                <span>LinkedIn</span><span>↗</span>
+                <span data-i18n="soc_linkedin">LinkedIn</span><span>↗</span>
               </a>
               <a href="https://www.facebook.com/AhmedElsayed990/" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
-                <span>Facebook</span><span>↗</span>
+                <span data-i18n="soc_facebook">Facebook</span><span>↗</span>
               </a>
               <a href="https://www.threads.com/@ahmedelsayeda90" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
-                <span>Threads</span><span>↗</span>
+                <span data-i18n="soc_threads">Threads</span><span>↗</span>
               </a>
               <a href="https://x.com/Ahmed_Elsaye90" target="_blank" rel="noopener" class="social-pill interactive" data-feather="true">
-                <span>X (Twitter)</span><span>↗</span>
+                <span data-i18n="soc_x">X (Twitter)</span><span>↗</span>
               </a>
             </div>
           </div>
 
           <div class="footer-rooster-wrap interactive" id="footer-rooster">
-            <video id="footer-rooster-video" class="blend-screen-video" autoplay muted loop playsinline>
+            <video id="footer-rooster-video" class="blend-screen-video" autoplay muted loop playsinline webkit-playsinline>
               <source src="assets/Rooster_Disappearing_into_Magical.mp4" type="video/mp4" />
               <source src="assets/Rooster_Disappearing_into_Magical.webm" type="video/webm" />
             </video>
@@ -2156,11 +2699,11 @@
         </div>
 
         <footer class="footer-bottom">
-          <div style="display:flex; align-items:center; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center;">
             <img src="assets/logo-a.png" alt="A Logo" style="width:32px; height:32px; object-fit:contain;" />
-            <span>© 2026 <strong>AHMED ELSAYED</strong> — AI Creative Director • AMAZING MEDIA</span>
+            <span data-i18n-html="footer_copy">© 2026 <strong>AHMED ELSAYED</strong> — AI Creative Director • AMAZING MEDIA</span>
           </div>
-          <button id="back-to-top" class="btn-glass interactive" style="padding:10px 20px; font-size:0.82rem;">
+          <button id="back-to-top" class="btn-glass interactive" style="padding:10px 20px; font-size:0.82rem;" data-i18n="footer_top">
             ↑ Back to Top
           </button>
         </footer>
@@ -2175,9 +2718,9 @@
     <div class="lightbox-bar">
       <div class="lightbox-title-meta" id="lb-meta">ARCHIVE / FILE 01</div>
       <div class="lightbox-controls">
-        <button class="lb-btn interactive" id="lb-prev">‹ Previous</button>
-        <button class="lb-btn interactive" id="lb-next">Next ›</button>
-        <button class="lb-btn interactive" id="lb-close" style="background:var(--grad-brand); border-color:var(--logo-gold);">✕ Close</button>
+        <button class="lb-btn interactive" id="lb-prev" data-i18n="lb_prev">‹ Previous</button>
+        <button class="lb-btn interactive" id="lb-next" data-i18n="lb_next">Next ›</button>
+        <button class="lb-btn interactive" id="lb-close" style="background:var(--grad-brand); border-color:var(--logo-gold);" data-i18n="lb_close">✕ Close</button>
       </div>
     </div>
     <div class="lightbox-content">
@@ -2187,7 +2730,7 @@
           <h2 id="lb-title">Project Title</h2>
           <p id="lb-description">Project description goes here.</p>
           <div style="margin-top:20px;">
-            <a id="lb-behance-link" href="https://www.behance.net/Ahmed_Elsayed90" target="_blank" rel="noopener" class="btn-primary interactive">
+            <a id="lb-behance-link" href="https://www.behance.net/Ahmed_Elsayed90" target="_blank" rel="noopener" class="btn-primary interactive" data-i18n="lb_behance">
               View Full Project on Behance ↗
             </a>
           </div>
@@ -2198,8 +2741,227 @@
   </div>
 
   <script>
+    /* ============================================================
+       BILINGUAL DICTIONARY (EN / AR)
+    ============================================================ */
+    const TRANSLATIONS = {
+      en: {
+        page_title: "Ahmed Elsayed — AI Creative Director & Visual Designer",
+        lang_switch_label: "عربي",
+        brand_name: "AHMED <span>ELSAYED</span>",
+        brand_role: "AI Creative Director",
+        nav_about: "About",
+        nav_services: "Services",
+        nav_showcase: "3D Showcase",
+        nav_projects: "The Files",
+        nav_contact: "Let's Talk",
+        music_tooltip: "Toggle Brand Music",
+        sfx_tooltip: "Toggle Sound Effects",
+        peeking_title: "Click me!",
+
+        intro_unmute: "🔇 Unmute Intro Video",
+        intro_on: "🔊 Intro Audio ON",
+        intro_enter: "Enter Website",
+        intro_skip: "Skip (Muted)",
+
+        video_unmute: "🔇 Unmute Video",
+        video_on: "🔊 Video Audio ON",
+
+        hero_eyebrow: "AHMED ELSAYED • AI CREATIVE DIRECTOR",
+        hero_line1: "AI DRIVEN.",
+        hero_line2: "PURE MOTION.",
+        hero_line3: "BEYOND REALITY.",
+        hero_subtitle: "Combining <strong>AI Advertising, Cinematic CGI, Motion Graphics & Brand Identity</strong> to craft unforgettable visual experiences for <strong>600+ global clients & brands</strong>. Creative Director at <strong>AMAZING MEDIA</strong>.",
+        hero_cta_work: "▶ Explore Work",
+        hero_cta_showcase: "✦ 3D Showcase",
+        hero_scroll: "SCROLL TO RUN WITH THE ROOSTER",
+        hero_drag: "DRAG OR CLICK ME!",
+
+        about_eyebrow: "HELLO, I'M AHMED ELSAYED",
+        about_title: 'AI CREATIVE DIRECTOR & <span class="text-gradient-orange">VISUAL DESIGNER.</span>',
+        about_replay: "↻ Replay Animation",
+        about_bio1: "I’m an Egyptian AI Creative Director and Multidisciplinary Visual Designer based in Egypt, collaborating remotely with clients, businesses, and brands worldwide — and serving as Creative Director at <strong>AMAZING MEDIA</strong>.",
+        about_bio2: "I don't use AI simply to generate visuals. I integrate it into a complete creative workflow — from concept development and visual direction to AI generation, CGI, animation, editing, sound, and final delivery.",
+        stat_clients: "Global Clients & Brands",
+        stat_disciplines: "Creative Disciplines",
+        stat_remote: "Worldwide Remote",
+        pill_1: "AI-Powered Production",
+        pill_2: "Cinematic Storytelling",
+        pill_3: "Concept to Final Output",
+        pill_4: "On-Time Delivery",
+        pill_5: "Worldwide Collaboration",
+
+        services_eyebrow: "WHAT I DO",
+        services_title: 'FULL-SPECTRUM <span class="text-gradient-orange">CREATIVE PRODUCTION.</span>',
+        services_desc: "Click any discipline to feel the motion — every project blends strategic creative direction with cutting-edge AI, CGI, and design craft.",
+
+        showcase_eyebrow: "INTERACTIVE 3D WORLD",
+        showcase_title: 'FEATURED <span class="text-gradient-orange">SHOWCASE.</span>',
+        showcase_desc: "Navigate the 3D corridor with the arrows below — watch the animated rooster travel through featured AI commercials, CGI, and brand worlds.",
+        tunnel_view: "View Project",
+
+        archive_eyebrow: "BEHANCE PORTFOLIO ARCHIVE",
+        archive_title: 'THE <span class="text-gradient-orange">FILES.</span>',
+        archive_behance: "Full Behance Profile ↗",
+        filter_all: "All Projects",
+        filter_ai: "AI Commercials",
+        filter_cgi: "CGI & Motion",
+        filter_brand: "Brand Identity",
+        filter_social: "Social Media",
+        video_badge: "▶ VIDEO",
+
+        contact_eyebrow: "AVAILABLE WORLDWIDE • REMOTE & FREELANCE",
+        contact_headline: "LET'S CREATE<br />SOMETHING AMAZING.",
+        contact_sub: "Launching a new brand, promoting a product, or looking for cinematic AI commercials & CGI? Reach out directly on WhatsApp or explore all my platforms.",
+        contact_wa_label: "Mobile & WhatsApp • @Ahmed_Elsayed90",
+        soc_behance: "Behance Portfolio",
+        soc_instagram: "Instagram",
+        soc_tiktok: "TikTok",
+        soc_linkedin: "LinkedIn",
+        soc_facebook: "Facebook",
+        soc_threads: "Threads",
+        soc_x: "X (Twitter)",
+        footer_copy: "© 2026 <strong>AHMED ELSAYED</strong> — AI Creative Director • AMAZING MEDIA",
+        footer_top: "↑ Back to Top",
+
+        lb_meta_prefix: "ARCHIVE / FILE",
+        lb_prev: "‹ Previous",
+        lb_next: "Next ›",
+        lb_close: "✕ Close",
+        lb_behance: "View Full Project on Behance ↗",
+        lb_open_pdf: "Open Full File ↗",
+
+        funny_lines: [
+          "Bawk!! Pure AI & CGI Magic!",
+          "600+ Brands Worldwide!",
+          "Catch My Feathers!!",
+          "Scroll Down to Watch Me Run!",
+          "AMAZING MEDIA Creative Power!"
+        ]
+      },
+      ar: {
+        page_title: "أحمد السيد — مخرج إبداعي بالذكاء الاصطناعي ومصمم بصري",
+        lang_switch_label: "EN",
+        brand_name: "أحمد <span>السيد</span>",
+        brand_role: "مخرج إبداعي بالذكاء الاصطناعي",
+        nav_about: "عني",
+        nav_services: "خدماتي",
+        nav_showcase: "العرض ثلاثي الأبعاد",
+        nav_projects: "الأعمال",
+        nav_contact: "تواصل معي",
+        music_tooltip: "تشغيل / إيقاف الموسيقى",
+        sfx_tooltip: "تشغيل / إيقاف المؤثرات الصوتية",
+        peeking_title: "اضغط عليّ!",
+
+        intro_unmute: "🔇 تشغيل صوت المقدمة",
+        intro_on: "🔊 صوت المقدمة يعمل",
+        intro_enter: "ادخل إلى الموقع",
+        intro_skip: "تخطي (بدون صوت)",
+
+        video_unmute: "🔇 تشغيل صوت الفيديو",
+        video_on: "🔊 صوت الفيديو يعمل",
+
+        hero_eyebrow: "أحمد السيد • مخرج إبداعي بالذكاء الاصطناعي",
+        hero_line1: "إبداع بالذكاء الاصطناعي.",
+        hero_line2: "حركة بلا حدود.",
+        hero_line3: "تفوق الخيال.",
+        hero_subtitle: "أجمع بين <strong>إعلانات الذكاء الاصطناعي، والـ CGI السينمائي، والموشن جرافيك، والهوية البصرية</strong> لصناعة تجارب بصرية لا تُنسى لأكثر من <strong>600 عميل وعلامة تجارية عالمية</strong>. المدير الإبداعي في <strong>AMAZING MEDIA</strong>.",
+        hero_cta_work: "▶ استكشف الأعمال",
+        hero_cta_showcase: "✦ العرض ثلاثي الأبعاد",
+        hero_scroll: "مرّر للأسفل وانطلق مع الديك",
+        hero_drag: "اسحبني أو اضغط عليّ!",
+
+        about_eyebrow: "أهلاً بك، أنا أحمد السيد",
+        about_title: 'مخرج إبداعي بالذكاء الاصطناعي <span class="text-gradient-orange">ومصمم بصري.</span>',
+        about_replay: "↻ إعادة تشغيل الأنيميشن",
+        about_bio1: "أنا مخرج إبداعي مصري متخصص في الذكاء الاصطناعي ومصمم بصري متعدد التخصصات، أعمل من مصر وأتعاون عن بُعد مع العملاء والشركات والعلامات التجارية حول العالم — وأشغل منصب المدير الإبداعي في <strong>AMAZING MEDIA</strong>.",
+        about_bio2: "لا أستخدم الذكاء الاصطناعي لمجرد توليد صور عادية، بل أدمجه داخل منظومة إبداعية متكاملة — تبدأ من تطوير الفكرة والتوجيه البصري، مروراً بالتوليد بالذكاء الاصطناعي والـ CGI والأنيميشن والمونتاج والصوت، وحتى التسليم النهائي بأعلى جودة.",
+        stat_clients: "عميل وعلامة تجارية عالمية",
+        stat_disciplines: "تخصصات إبداعية",
+        stat_remote: "عمل عن بُعد حول العالم",
+        pill_1: "إنتاج مدعوم بالذكاء الاصطناعي",
+        pill_2: "سرد بصري سينمائي",
+        pill_3: "من الفكرة حتى التسليم النهائي",
+        pill_4: "التزام تام بالمواعيد",
+        pill_5: "تعاون عالمي عن بُعد",
+
+        services_eyebrow: "ماذا أقدم",
+        services_title: 'إنتاج إبداعي <span class="text-gradient-orange">متكامل الأبعاد.</span>',
+        services_desc: "اضغط على أي تخصص لتشعر بالحركة — كل مشروع يمزج بين التوجيه الإبداعي الاستراتيجي وأحدث تقنيات الذكاء الاصطناعي والـ CGI وفنون التصميم.",
+
+        showcase_eyebrow: "عالم تفاعلي ثلاثي الأبعاد",
+        showcase_title: 'معرض <span class="text-gradient-orange">الأعمال المميزة.</span>',
+        showcase_desc: "تنقّل داخل الممر ثلاثي الأبعاد عبر الأسهم بالأسفل — وشاهد الديك المتحرك ينطلق عبر أبرز إعلانات الذكاء الاصطناعي والـ CGI وعوالم العلامات التجارية.",
+        tunnel_view: "عرض المشروع",
+
+        archive_eyebrow: "أرشيف أعمال Behance",
+        archive_title: 'ملف <span class="text-gradient-orange">الأعمال.</span>',
+        archive_behance: "ملف Behance الكامل ↗",
+        filter_all: "جميع الأعمال",
+        filter_ai: "إعلانات الذكاء الاصطناعي",
+        filter_cgi: "CGI وموشن جرافيك",
+        filter_brand: "الهوية البصرية",
+        filter_social: "تصاميم السوشيال ميديا",
+        video_badge: "▶ فيديو",
+
+        contact_eyebrow: "متاح للعمل حول العالم • عن بُعد ومشاريع حرة",
+        contact_headline: "لنصنع معاً<br />شيئاً استثنائياً.",
+        contact_sub: "تطلق علامة تجارية جديدة، تروّج لمنتجك، أو تبحث عن إعلانات AI و CGI سينمائية؟ تواصل معي مباشرة عبر واتساب أو تصفّح جميع منصاتي.",
+        contact_wa_label: "موبايل وواتساب • @Ahmed_Elsayed90",
+        soc_behance: "أعمالي على Behance",
+        soc_instagram: "إنستجرام",
+        soc_tiktok: "تيك توك",
+        soc_linkedin: "لينكدإن",
+        soc_facebook: "فيسبوك",
+        soc_threads: "ثريدز",
+        soc_x: "إكس (تويتر)",
+        footer_copy: "© 2026 <strong>أحمد السيد (AHMED ELSAYED)</strong> — مخرج إبداعي بالذكاء الاصطناعي • AMAZING MEDIA",
+        footer_top: "↑ العودة للأعلى",
+
+        lb_meta_prefix: "الأرشيف / ملف",
+        lb_prev: "السابق ›",
+        lb_next: "‹ التالي",
+        lb_close: "✕ إغلاق",
+        lb_behance: "شاهد المشروع كاملاً على Behance ↗",
+        lb_open_pdf: "فتح الملف كاملاً ↗",
+
+        funny_lines: [
+          "كوكو!! سحر الذكاء الاصطناعي والـ CGI!",
+          "أكثر من 600 علامة تجارية حول العالم!",
+          "حاول تمسك ريشي!!",
+          "مرّر للأسفل وشوفني وأنا بجري!",
+          "القوة الإبداعية لـ AMAZING MEDIA!"
+        ]
+      }
+    };
+
+    const CATEGORY_AR = {
+      "AI Commercials": "إعلانات الذكاء الاصطناعي",
+      "CGI & Motion": "CGI وموشن جرافيك",
+      "Brand Identity": "الهوية البصرية",
+      "Social Media": "تصاميم السوشيال ميديا"
+    };
+
+    let currentLang = localStorage.getItem("ae_lang") === "ar" ? "ar" : "en";
+
+    function t(key) {
+      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    function getCategoryLabel(cat) {
+      return currentLang === "ar" ? (CATEGORY_AR[cat] || cat) : cat;
+    }
+
+    function getProjectTitle(proj) {
+      return currentLang === "ar" && proj.titleAr ? proj.titleAr : proj.title;
+    }
+
+    function getProjectSummary(proj) {
+      return currentLang === "ar" && proj.summaryAr ? proj.summaryAr : proj.summary;
+    }
+
     // Helper to build Social Media project entries with automatic extension detection (.png, .jpg, .jpeg, .webp, .pdf)
-    function createSocialMediaProject({ id, title, fileBase, coverBase, summary, behanceUrl, accent }) {
+    function createSocialMediaProject({ id, title, titleAr, fileBase, coverBase, summary, summaryAr, behanceUrl, accent }) {
       const exts = [".png", ".jpg", ".jpeg", ".webp"];
       const buildPaths = (base) => {
         const list = exts.map((ext) => `assets/${base}${ext}`);
@@ -2216,10 +2978,12 @@
       return {
         id,
         title,
+        titleAr,
         category: "Social Media",
         accent: accent || "#E86A0C",
         isVideo: false,
         summary,
+        summaryAr,
         thumbnail: coverPaths[0],
         thumbnailFallbacks: coverPaths.slice(1),
         behanceUrl,
@@ -2238,10 +3002,12 @@
       {
         id: 1,
         title: "Cinematic AI Commercial",
+        titleAr: "إعلان سينمائي بالذكاء الاصطناعي",
         category: "AI Commercials",
         accent: "#8A3FFC",
         isVideo: true,
         summary: "High-impact AI-directed commercial combining generative cinema, dynamic pacing, custom VFX, and sound design to drive viral brand attention.",
+        summaryAr: "إعلان تجاري عالي التأثير مُخرج بالذكاء الاصطناعي يجمع بين السينما التوليدية والإيقاع الديناميكي والمؤثرات البصرية وتصميم الصوت لجذب الانتشار الواسع.",
         thumbnail: "assets/logo-full.png",
         behanceUrl: "https://www.behance.net/Ahmed_Elsayed90",
         media: [
@@ -2251,10 +3017,12 @@
       {
         id: 2,
         title: "Hyper-Real CGI & Character Motion",
+        titleAr: "CGI فائق الواقعية وتحريك الشخصيات",
         category: "CGI & Motion",
         accent: "#D95204",
         isVideo: true,
         summary: "Expressive 3D character animation, magical portal effects, and luxury CGI commercial production engineered for maximum visual impact.",
+        summaryAr: "تحريك شخصيات ثلاثية الأبعاد بواقعية وتعبير عالٍ، ومؤثرات بصرية ساحرة، وإنتاج CGI فاخر مصمم لتحقيق أقصى تأثير بصري.",
         thumbnail: "assets/logo-a.png",
         behanceUrl: "https://www.behance.net/Ahmed_Elsayed90",
         media: [
@@ -2264,10 +3032,12 @@
       {
         id: 3,
         title: "AMAZING MEDIA Brand World",
+        titleAr: "عالم الهوية البصرية لـ AMAZING MEDIA",
         category: "Brand Identity",
         accent: "#7B2CBF",
         isVideo: false,
         summary: "Complete visual identity system, 3D logo direction, kinetic typography guidelines, and cohesive social media launch templates.",
+        summaryAr: "نظام هوية بصرية متكامل، وإخراج شعار ثلاثي الأبعاد، ودليل تايبوجرافي حركي، وقوالب إطلاق متناسقة لمنصات التواصل الاجتماعي.",
         thumbnail: "assets/logo-full.png",
         behanceUrl: "https://www.behance.net/Ahmed_Elsayed90",
         media: [
@@ -2278,82 +3048,100 @@
       createSocialMediaProject({
         id: 4,
         title: "The ASK Crew Is Coming Soon App Social Media DESIGNS & Posts",
+        titleAr: "حملة تصاميم السوشيال ميديا لتطبيق The ASK Crew",
         fileBase: "The ASK Crew Is Coming Soon App Social Media DESIGNS & Posts",
         coverBase: "The ASK Crew Is Coming Soon app social media posts cover",
         summary: "Creative social media campaign designs, launch teaser visuals, and cohesive app posts crafted for The ASK Crew Is Coming Soon.",
+        summaryAr: "تصاميم حملة سوشيال ميديا إبداعية، ومرئيات تشويقية للإطلاق، ومنشورات متناسقة صُممت خصيصاً لتطبيق The ASK Crew.",
         behanceUrl: "https://www.behance.net/gallery/253196243/ASK-CREW-Social-Media-Design-Branding-Showcase",
         accent: "#E86A0C"
       }),
       createSocialMediaProject({
         id: 5,
         title: "ZYORA Sportswear Social Media Design Campaign Ads DESIGNS & Posts",
+        titleAr: "حملة تصاميم وإعلانات السوشيال ميديا لـ ZYORA Sportswear",
         fileBase: "ZYORA Sportswear Social Media Design Campaign Ads",
         coverBase: "ZYORA Sportswear Social Media Design Campaign Ads cover",
         summary: "Dynamic athletic social media campaign ads and high-energy visual posts designed to elevate the ZYORA Sportswear brand.",
+        summaryAr: "إعلانات سوشيال ميديا رياضية ديناميكية ومنشورات بصرية عالية الطاقة صُممت للارتقاء بعلامة ZYORA للملابس الرياضية.",
         behanceUrl: "https://www.behance.net/gallery/247044485/ZYORA-Sportswear-Social-Media-Design-Campaign-Ads",
         accent: "#FF6200"
       }),
       createSocialMediaProject({
         id: 6,
         title: "Chocobella Chocolate Social Media Designs Showcase DESIGNS & Posts",
+        titleAr: "معرض تصاميم السوشيال ميديا لشوكولاتة Chocobella",
         fileBase: "Chocobella Chocolate Social Media Designs Showcase",
         coverBase: "Chocobella Chocolate Social Media Designs Showcase cover",
         summary: "Rich, mouth-watering social media key visuals and commercial campaign designs crafted for Chocobella Chocolate.",
+        summaryAr: "تصاميم رئيسية غنية وشهية وحملة إعلانية متكاملة على منصات التواصل الاجتماعي صُممت لعلامة شوكولاتة Chocobella.",
         behanceUrl: "https://www.behance.net/gallery/246723899/Chocobella-Chocolate-Social-Media-Designs-Showcase",
         accent: "#D95204"
       }),
       createSocialMediaProject({
         id: 7,
         title: "Petzio Pet Store Social Media Designs & Ads Campaign DESIGNS & Posts",
+        titleAr: "حملة تصاميم وإعلانات السوشيال ميديا لمتجر Petzio",
         fileBase: "Petzio Pet Store Social Media Designs & Ads Campaign",
         coverBase: "Petzio Pet Store Social Media Designs & Ads Campaign cover",
         summary: "Playful, engaging social media posts and conversion-focused ad visuals built for Petzio Pet Store.",
+        summaryAr: "منشورات سوشيال ميديا مرحة وجذابة وتصاميم إعلانية موجهة لزيادة المبيعات صُممت لمتجر Petzio للحيوانات الأليفة.",
         behanceUrl: "https://www.behance.net/gallery/246912111/Petzio-Pet-Store-Social-Media-Designs-Ads-Campaign",
         accent: "#8A3FFC"
       }),
       createSocialMediaProject({
         id: 8,
         title: "Power Gym Academy Social Media Designs & Ads Campaign DESIGNS & Posts",
+        titleAr: "حملة تصاميم وإعلانات السوشيال ميديا لـ Power Gym Academy",
         fileBase: "Power Gym Academy Social Media Designs & Ads Campaign",
         coverBase: "Power Gym Academy Social Media Designs & Ads Campaign cover",
         summary: "Bold, high-impact fitness social media designs and motivational ad campaigns for Power Gym Academy.",
+        summaryAr: "تصاميم لياقة بدنية جريئة وعالية التأثير وحملات إعلانية تحفيزية صُممت لأكاديمية Power Gym.",
         behanceUrl: "https://www.behance.net/gallery/246945219/Power-Gym-Academy-Social-Media-Designs-Ads-Campaign",
         accent: "#FF7300"
       }),
       createSocialMediaProject({
         id: 9,
         title: "Retail Tissue & Diapers Social Media Design Campaign DESIGNS & Posts",
+        titleAr: "حملة تصاميم السوشيال ميديا لمنتجات التجزئة والعناية",
         fileBase: "Retail Tissue & Diapers Social Media Design Campaign",
         coverBase: "Retail Tissue & Diapers Social Media Design Campaign cover",
         summary: "Clean, family-friendly FMCG social media design campaign and promotional retail visuals for Tissue & Diapers.",
+        summaryAr: "حملة تصاميم سوشيال ميديا عصرية وعائلية ومرئيات ترويجية لقطاع السلع الاستهلاكية ومنتجات العناية.",
         behanceUrl: "https://www.behance.net/gallery/246840537/Retail-Tissue-Diapers-Social-Media-Design-Campaign",
         accent: "#7B2CBF"
       }),
       createSocialMediaProject({
         id: 10,
         title: "Travel Agency Social Media Designs  Creative Studio DESIGNS & Posts",
+        titleAr: "تصاميم السوشيال ميديا لشركة السياحة والسفر Creative Studio",
         fileBase: "Travel Agency Social Media Designs  Creative Studio",
         coverBase: "Travel Agency Social Media Designs  Creative Studio cover",
         summary: "Inspiring destination campaigns, travel promo designs, and vibrant social media storytelling for Travel Agency Creative Studio.",
+        summaryAr: "حملات وجهات سياحية مُلهمة، وتصاميم عروض سفر جذابة، وسرد بصري نابض بالحياة على السوشيال ميديا.",
         behanceUrl: "https://www.behance.net/gallery/246718899/Travel-Agency-Social-Media-Designs-Creative-Studio",
         accent: "#9D4EDD"
       }),
       createSocialMediaProject({
         id: 11,
         title: "High School Teachers Social Media Design Campaign Ads DESIGNS & Posts",
+        titleAr: "حملة تصاميم وإعلانات السوشيال ميديا لمدرسي الثانوية العامة",
         fileBase: "High School Teachers Social Media Design Campaign Ads",
         coverBase: "High School Teachers Social Media Design Campaign Ads cover",
         summary: "Eye-catching educational social media campaign ads and student engagement visuals tailored for High School Teachers.",
+        summaryAr: "تصاميم إعلانية تعليمية لافتة للأنظار ومحتوى بصري تفاعلي مصمم خصيصاً لمدرسي المرحلة الثانوية.",
         behanceUrl: "https://www.behance.net/gallery/247925115/High-School-Teachers-Social-Media-Design-Campaign-Ads",
         accent: "#E86A0C"
       }),
       {
         id: 12,
         title: "3D Motion Graphics Showreel",
+        titleAr: "عرض أعمال الموشن جرافيك ثلاثي الأبعاد",
         category: "CGI & Motion",
         accent: "#9D4EDD",
         isVideo: true,
         summary: "Fast-cut 3D motion graphics, logo stings, and kinetic visual effects created for global agencies and commercial clients.",
+        summaryAr: "موشن جرافيك ثلاثي الأبعاد بإيقاع سريع، وتحريك شعارات احترافي، ومؤثرات بصرية حركية صُنعت لوكالات وعملاء حول العالم.",
         thumbnail: "assets/logo-a.png",
         behanceUrl: "https://www.behance.net/Ahmed_Elsayed90",
         media: [
@@ -2363,10 +3151,12 @@
       {
         id: 13,
         title: "AI Brand Storytelling Series",
+        titleAr: "سلسلة السرد البصري للعلامات التجارية بالذكاء الاصطناعي",
         category: "AI Commercials",
         accent: "#FF6B00",
         isVideo: true,
         summary: "Next-generation AI visual storytelling transforming brand concepts into cinematic commercials with unmatched speed and artistic control.",
+        summaryAr: "جيل جديد من السرد البصري بالذكاء الاصطناعي يحوّل أفكار العلامات التجارية إلى إعلانات سينمائية بسرعة فائقة وتحكم فني دقيق.",
         thumbnail: "assets/logo-full.png",
         behanceUrl: "https://www.behance.net/Ahmed_Elsayed90",
         media: [
@@ -2376,16 +3166,76 @@
     ];
 
     const SERVICES_DATA = [
-      { icon: "🎬", title: "AI Video Commercials & AI Advertising", desc: "Cinematic AI-directed ad campaigns built to capture attention and elevate brand perception." },
-      { icon: "🧊", title: "Cinematic CGI Videos", desc: "Photorealistic 3D CGI sequences, viral FOOH concepts, and surreal product showcases." },
-      { icon: "✨", title: "AI-Generated Video & Visual Content", desc: "Bespoke AI visual systems seamlessly integrated into a complete art-directed pipeline." },
-      { icon: "⚡", title: "Motion Graphics & 3D Visuals", desc: "High-energy 2D/3D motion design, kinetic typography, and broadcast-grade animations." },
-      { icon: "📱", title: "Social Media Design & Content", desc: "Scroll-stopping social campaigns engineered for engagement, clarity, and brand recall." },
-      { icon: "💎", title: "Brand Identity & Logo Design", desc: "Distinctive visual identities, 3D logo animations, and cohesive brand guidelines." },
-      { icon: "🚀", title: "Promotional & Marketing Videos", desc: "Conversion-focused launch films and marketing reels tailored for digital platforms." },
-      { icon: "🎨", title: "AI Image Creation", desc: "Art-directed campaign imagery, surreal key visuals, and custom brand worlds." },
-      { icon: "🎞️", title: "Video Editing & Visual Effects", desc: "Dynamic editing, seamless compositing, color grading, and polished VFX finishing." },
-      { icon: "🧭", title: "Creative Direction & Visual Storytelling", desc: "End-to-end creative leadership from raw concept to unforgettable final delivery." }
+      {
+        icon: "🎬",
+        title: "AI Video Commercials & AI Advertising",
+        titleAr: "إعلانات الفيديو بالذكاء الاصطناعي",
+        desc: "Cinematic AI-directed ad campaigns built to capture attention and elevate brand perception.",
+        descAr: "حملات إعلانية سينمائية مُخرجة بالذكاء الاصطناعي مصممة لخطف الأنظار وتعزيز مكانة علامتك التجارية."
+      },
+      {
+        icon: "🧊",
+        title: "Cinematic CGI Videos",
+        titleAr: "فيديوهات الـ CGI السينمائية",
+        desc: "Photorealistic 3D CGI sequences, viral FOOH concepts, and surreal product showcases.",
+        descAr: "مشاهد CGI ثلاثية الأبعاد فائقة الواقعية، وإعلانات FOOH الفيروسية، وعروض منتجات تتجاوز حدود الواقع."
+      },
+      {
+        icon: "✨",
+        title: "AI-Generated Video & Visual Content",
+        titleAr: "محتوى الفيديو والصور بالذكاء الاصطناعي",
+        desc: "Bespoke AI visual systems seamlessly integrated into a complete art-directed pipeline.",
+        descAr: "أنظمة بصرية مخصصة بالذكاء الاصطناعي مدمجة بسلاسة ضمن خط إنتاج فني متكامل."
+      },
+      {
+        icon: "⚡",
+        title: "Motion Graphics & 3D Visuals",
+        titleAr: "الموشن جرافيك والمرئيات ثلاثية الأبعاد",
+        desc: "High-energy 2D/3D motion design, kinetic typography, and broadcast-grade animations.",
+        descAr: "تصميم موشن 2D و 3D عالي الطاقة، وتايبوجرافي حركي، ورسوم متحركة بجودة تلفزيونية احترافية."
+      },
+      {
+        icon: "📱",
+        title: "Social Media Design & Content",
+        titleAr: "تصميم ومحتوى السوشيال ميديا",
+        desc: "Scroll-stopping social campaigns engineered for engagement, clarity, and brand recall.",
+        descAr: "حملات سوشيال ميديا توقف التمرير ومصممة لرفع التفاعل والوضوح وترسيخ الهوية البصرية."
+      },
+      {
+        icon: "💎",
+        title: "Brand Identity & Logo Design",
+        titleAr: "الهوية البصرية وتصميم الشعارات",
+        desc: "Distinctive visual identities, 3D logo animations, and cohesive brand guidelines.",
+        descAr: "هويات بصرية مميزة، وتحريك شعارات ثلاثية الأبعاد، وأدلة استخدام متناسقة لعلامتك التجارية."
+      },
+      {
+        icon: "🚀",
+        title: "Promotional & Marketing Videos",
+        titleAr: "الفيديوهات الترويجية والتسويقية",
+        desc: "Conversion-focused launch films and marketing reels tailored for digital platforms.",
+        descAr: "أفلام إطلاق وريلز تسويقية مركّزة على النتائج ومصممة خصيصاً للمنصات الرقمية."
+      },
+      {
+        icon: "🎨",
+        title: "AI Image Creation",
+        titleAr: "صناعة الصور الإعلانية بالذكاء الاصطناعي",
+        desc: "Art-directed campaign imagery, surreal key visuals, and custom brand worlds.",
+        descAr: "صور حملات بتوجيه فني متقن، ومرئيات رئيسية إبداعية، وعوالم بصرية مصممة خصيصاً لعلامتك."
+      },
+      {
+        icon: "🎞️",
+        title: "Video Editing & Visual Effects",
+        titleAr: "المونتاج والمؤثرات البصرية (VFX)",
+        desc: "Dynamic editing, seamless compositing, color grading, and polished VFX finishing.",
+        descAr: "مونتاج ديناميكي، ودمج بصري متقن، وتصحيح ألوان سينمائي، وإنهاء احترافي للمؤثرات البصرية."
+      },
+      {
+        icon: "🧭",
+        title: "Creative Direction & Visual Storytelling",
+        titleAr: "الإخراج الإبداعي والسرد البصري",
+        desc: "End-to-end creative leadership from raw concept to unforgettable final delivery.",
+        descAr: "قيادة إبداعية شاملة لمشروعك من الفكرة الأولية وحتى التسليم النهائي بأثر بصري لا يُنسى."
+      }
     ];
 
     class BrandSoundEngine {
@@ -2486,13 +3336,17 @@
       }
 
       updateButtons() {
-        const mBtn = document.getElementById("toggle-music");
-        const sBtn = document.getElementById("toggle-sfx");
-        if (mBtn) mBtn.classList.toggle("active", this.musicEnabled);
-        if (sBtn) {
-          sBtn.classList.toggle("active", this.sfxEnabled);
-          sBtn.textContent = this.sfxEnabled ? "🔊" : "🔇";
-        }
+        ["toggle-music", "mobile-toggle-music"].forEach((id) => {
+          const mBtn = document.getElementById(id);
+          if (mBtn) mBtn.classList.toggle("active", this.musicEnabled);
+        });
+        ["toggle-sfx", "mobile-toggle-sfx"].forEach((id) => {
+          const sBtn = document.getElementById(id);
+          if (sBtn) {
+            sBtn.classList.toggle("active", this.sfxEnabled);
+            sBtn.textContent = this.sfxEnabled ? "🔊" : "🔇";
+          }
+        });
       }
 
       playHover() {
@@ -2567,9 +3421,9 @@
 
       playRoosterVoice() {
         if (!this.sfxEnabled) return;
-        const t = Date.now();
-        if (t - this.lastRoosterTime < 260) return;
-        this.lastRoosterTime = t;
+        const tNow = Date.now();
+        if (tNow - this.lastRoosterTime < 260) return;
+        this.lastRoosterTime = tNow;
 
         this.init();
         const now = this.ctx.currentTime;
@@ -2608,7 +3462,6 @@
 
     /* ============================================================
        ORIGINAL VIDEO AUDIO CONTROLLER
-       Controls Rooster_Disappearing_into_Magical.mp4 & Rooster_and_man_animation.mp4
     ============================================================ */
     const MOTION_VIDEO_CONTROLS = [
       { videoId: "hero-rooster-video", btnId: "hero-sound-btn" },
@@ -2621,7 +3474,16 @@
       if (!video || !btn) return;
       const isSoundOn = !video.muted;
       btn.classList.toggle("active", isSoundOn);
-      btn.textContent = isSoundOn ? "🔊 Video Audio ON" : "🔇 Unmute Video";
+      btn.textContent = isSoundOn ? t("video_on") : t("video_unmute");
+    }
+
+    function refreshAllVideoSoundLabels() {
+      MOTION_VIDEO_CONTROLS.forEach(({ videoId, btnId }) => {
+        updateVideoSoundBtnUI(document.getElementById(videoId), document.getElementById(btnId));
+      });
+      if (introVideo && introSoundBtn) {
+        introSoundBtn.textContent = introVideo.muted ? t("intro_unmute") : t("intro_on");
+      }
     }
 
     function muteAllMotionVideos(exceptVideoId = null) {
@@ -2832,7 +3694,7 @@
 
     introSoundBtn.addEventListener("click", (e) => {
       introVideo.muted = !introVideo.muted;
-      introSoundBtn.textContent = introVideo.muted ? "🔇 Unmute Intro Video" : "🔊 Intro Audio ON";
+      introSoundBtn.textContent = introVideo.muted ? t("intro_unmute") : t("intro_on");
       triggerFeatherBurst(e.clientX, e.clientY, 12, false);
     });
 
@@ -2852,24 +3714,46 @@
       introOverlay.classList.add("hidden");
     });
 
-    document.getElementById("toggle-music").addEventListener("click", (e) => {
-      sound.toggleMusic();
-      triggerFeatherBurst(e.clientX, e.clientY, 10, false);
+    ["toggle-music", "mobile-toggle-music"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          sound.toggleMusic();
+          triggerFeatherBurst(e.clientX, e.clientY, 10, false);
+        });
+      }
     });
 
-    document.getElementById("toggle-sfx").addEventListener("click", (e) => {
-      sound.toggleSfx();
-      triggerFeatherBurst(e.clientX, e.clientY, 10, false);
+    ["toggle-sfx", "mobile-toggle-sfx"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          sound.toggleSfx();
+          triggerFeatherBurst(e.clientX, e.clientY, 10, false);
+        });
+      }
     });
 
+    // Mobile Navigation Drawer
     const mobileDrawer = document.getElementById("mobile-drawer");
+    function setMobileDrawer(open) {
+      mobileDrawer.classList.toggle("open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
     document.getElementById("mobile-menu-toggle").addEventListener("click", (e) => {
-      mobileDrawer.classList.toggle("open");
+      setMobileDrawer(!mobileDrawer.classList.contains("open"));
       triggerFeatherBurst(e.clientX, e.clientY, 20, true);
     });
+
+    document.getElementById("mobile-drawer-close").addEventListener("click", (e) => {
+      setMobileDrawer(false);
+      triggerFeatherBurst(e.clientX, e.clientY, 14, false);
+    });
+
     document.querySelectorAll(".mobile-nav-link").forEach((link) => {
       link.addEventListener("click", (e) => {
-        mobileDrawer.classList.remove("open");
+        setMobileDrawer(false);
         triggerFeatherBurst(e.clientX, e.clientY, 16, true);
       });
     });
@@ -2877,18 +3761,12 @@
     // Hero Interactive Draggable Rooster Video
     const heroRooster = document.getElementById("hero-rooster");
     const heroBubble = document.getElementById("hero-rooster-bubble");
-    const funnyLines = [
-      "Bawk!! Pure AI & CGI Magic!",
-      "600+ Brands Worldwide!",
-      "Catch My Feathers!!",
-      "Scroll Down to Watch Me Run!",
-      "AMAZING MEDIA Creative Power!"
-    ];
 
     let isDragging = false, startX = 0, startY = 0, offX = 0, offY = 0;
 
     function showRoosterLine() {
-      heroBubble.textContent = funnyLines[Math.floor(Math.random() * funnyLines.length)];
+      const lines = TRANSLATIONS[currentLang].funny_lines;
+      heroBubble.textContent = lines[Math.floor(Math.random() * lines.length)];
       heroBubble.classList.add("show");
       clearTimeout(heroBubble._t);
       heroBubble._t = setTimeout(() => heroBubble.classList.remove("show"), 2300);
@@ -2906,8 +3784,8 @@
 
     heroRooster.addEventListener("pointermove", (e) => {
       if (!isDragging) return;
-      offX = Math.max(-130, Math.min(130, e.clientX - startX));
-      offY = Math.max(-95, Math.min(95, e.clientY - startY));
+      offX = Math.max(-110, Math.min(110, e.clientX - startX));
+      offY = Math.max(-85, Math.min(85, e.clientY - startY));
       const tilt = offX * 0.2;
       heroRooster.style.transition = "none";
       heroRooster.style.transform = `translate(${offX}px, ${offY}px) rotate(${tilt}deg) scale(1.05)`;
@@ -2939,22 +3817,27 @@
 
     // Render 10 Services
     const servicesGrid = document.getElementById("services-grid");
-    SERVICES_DATA.forEach((srv, index) => {
-      const card = document.createElement("div");
-      card.className = "service-card reveal interactive";
-      card.innerHTML = `
-        <div class="service-num">
-          <span>${String(index + 1).padStart(2, "0")}</span>
-          <div class="service-icon-box">${srv.icon}</div>
-        </div>
-        <h3>${srv.title}</h3>
-        <p>${srv.desc}</p>
-      `;
-      card.addEventListener("click", (e) => {
-        triggerFeatherBurst(e.clientX, e.clientY, 16, true);
+    function renderServices() {
+      servicesGrid.innerHTML = "";
+      SERVICES_DATA.forEach((srv, index) => {
+        const card = document.createElement("div");
+        card.className = "service-card reveal visible interactive";
+        const title = currentLang === "ar" ? srv.titleAr : srv.title;
+        const desc = currentLang === "ar" ? srv.descAr : srv.desc;
+        card.innerHTML = `
+          <div class="service-num">
+            <span>${String(index + 1).padStart(2, "0")}</span>
+            <div class="service-icon-box">${srv.icon}</div>
+          </div>
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        `;
+        card.addEventListener("click", (e) => {
+          triggerFeatherBurst(e.clientX, e.clientY, 16, true);
+        });
+        servicesGrid.appendChild(card);
       });
-      servicesGrid.appendChild(card);
-    });
+    }
 
     // 3D Featured Showcase Tunnel
     let tunnelIdx = 0;
@@ -2986,20 +3869,20 @@
       const prevProj = PROJECTS_DATA[(tunnelIdx - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length];
 
       tunnelViewport.style.setProperty("--tunnel-accent", current.accent);
-      tunnelCat.textContent = current.category;
-      tunnelTitle.textContent = current.title;
+      tunnelCat.textContent = getCategoryLabel(current.category);
+      tunnelTitle.textContent = getProjectTitle(current);
 
       tunnelLeft.querySelector(".tunnel-board-bg").style.backgroundImage = `url("${current.thumbnail}")`;
-      tunnelLeft.querySelector("small").textContent = current.category;
-      tunnelLeft.querySelector("strong").textContent = current.title;
+      tunnelLeft.querySelector("small").textContent = getCategoryLabel(current.category);
+      tunnelLeft.querySelector("strong").textContent = getProjectTitle(current);
 
       tunnelRight.querySelector(".tunnel-board-bg").style.backgroundImage = `url("${nextProj.thumbnail}")`;
-      tunnelRight.querySelector("small").textContent = nextProj.category;
-      tunnelRight.querySelector("strong").textContent = nextProj.title;
+      tunnelRight.querySelector("small").textContent = getCategoryLabel(nextProj.category);
+      tunnelRight.querySelector("strong").textContent = getProjectTitle(nextProj);
 
       tunnelCenter.querySelector(".tunnel-board-bg").style.backgroundImage = `url("${prevProj.thumbnail}")`;
-      tunnelCenter.querySelector("small").textContent = prevProj.category;
-      tunnelCenter.querySelector("strong").textContent = prevProj.title;
+      tunnelCenter.querySelector("small").textContent = getCategoryLabel(prevProj.category);
+      tunnelCenter.querySelector("strong").textContent = getProjectTitle(prevProj);
 
       tunnelRooster.classList.remove("running");
       void tunnelRooster.offsetWidth;
@@ -3082,7 +3965,7 @@
         thumbDiv.className = "project-thumb";
 
         const img = document.createElement("img");
-        img.alt = proj.title;
+        img.alt = getProjectTitle(proj);
         img.loading = "lazy";
         const thumbCandidates = proj.thumbnailFallbacks
           ? [proj.thumbnail, ...proj.thumbnailFallbacks]
@@ -3092,13 +3975,13 @@
 
         const catTag = document.createElement("span");
         catTag.className = "project-cat-tag";
-        catTag.textContent = proj.category;
+        catTag.textContent = getCategoryLabel(proj.category);
         thumbDiv.appendChild(catTag);
 
         if (proj.isVideo) {
           const videoBadge = document.createElement("span");
           videoBadge.className = "video-badge";
-          videoBadge.textContent = "▶ VIDEO";
+          videoBadge.textContent = t("video_badge");
           thumbDiv.appendChild(videoBadge);
         }
 
@@ -3111,8 +3994,9 @@
           </div>
           <div class="project-plus">+</div>
         `;
-        bodyDiv.querySelector("h3").textContent = proj.title;
-        bodyDiv.querySelector("p").textContent = proj.summary.slice(0, 72) + "...";
+        const summaryText = getProjectSummary(proj);
+        bodyDiv.querySelector("h3").textContent = getProjectTitle(proj);
+        bodyDiv.querySelector("p").textContent = summaryText.slice(0, 74) + "...";
 
         card.appendChild(thumbDiv);
         card.appendChild(bodyDiv);
@@ -3130,10 +4014,6 @@
       });
     });
 
-    updateTunnel(0, 0, 0, false);
-    renderProjects();
-    resolveProjectThumbnails();
-
     const lightbox = document.getElementById("project-lightbox");
     let activeLightboxIdx = 0;
 
@@ -3141,11 +4021,12 @@
       muteAllMotionVideos();
       activeLightboxIdx = (index + PROJECTS_DATA.length) % PROJECTS_DATA.length;
       const proj = PROJECTS_DATA[activeLightboxIdx];
+      const titleText = getProjectTitle(proj);
 
-      document.getElementById("lb-meta").textContent = `ARCHIVE / FILE ${String(proj.id).padStart(2, "0")}`;
-      document.getElementById("lb-category-pill").textContent = proj.category;
-      document.getElementById("lb-title").textContent = proj.title;
-      document.getElementById("lb-description").textContent = proj.summary;
+      document.getElementById("lb-meta").textContent = `${t("lb_meta_prefix")} ${String(proj.id).padStart(2, "0")}`;
+      document.getElementById("lb-category-pill").textContent = getCategoryLabel(proj.category);
+      document.getElementById("lb-title").textContent = titleText;
+      document.getElementById("lb-description").textContent = getProjectSummary(proj);
       document.getElementById("lb-behance-link").href = proj.behanceUrl;
 
       const stack = document.getElementById("lb-media-stack");
@@ -3161,6 +4042,8 @@
           vid.autoplay = true;
           vid.loop = true;
           vid.playsInline = true;
+          vid.setAttribute("playsinline", "");
+          vid.setAttribute("webkit-playsinline", "");
           wrap.appendChild(vid);
         } else if (item.type === "embed") {
           const iframe = document.createElement("iframe");
@@ -3169,7 +4052,7 @@
           wrap.appendChild(iframe);
         } else if (item.type === "auto-file") {
           const img = document.createElement("img");
-          img.alt = proj.title;
+          img.alt = titleText;
           const candidates = [item.src, ...(item.fallbacks || [])];
           attachImageFallback(img, candidates, () => {
             if (item.pdfFallback) {
@@ -3177,13 +4060,13 @@
               const pdfFrame = document.createElement("iframe");
               pdfFrame.className = "lightbox-pdf-frame";
               pdfFrame.src = item.pdfFallback;
-              pdfFrame.title = proj.title;
+              pdfFrame.title = titleText;
               wrap.appendChild(pdfFrame);
 
               const bar = document.createElement("div");
               bar.className = "lightbox-pdf-bar";
               bar.innerHTML = `
-                <span style="font-weight:700; font-size:0.88rem; color:var(--white-soft);">📄 ${proj.title}</span>
+                <span style="font-weight:700; font-size:0.88rem; color:var(--white-soft);">📄 ${titleText}</span>
               `;
               const openLink = document.createElement("a");
               openLink.href = item.pdfFallback;
@@ -3192,7 +4075,7 @@
               openLink.className = "btn-primary interactive";
               openLink.style.padding = "10px 20px";
               openLink.style.fontSize = "0.82rem";
-              openLink.textContent = "Open Full File ↗";
+              openLink.textContent = t("lb_open_pdf");
               bar.appendChild(openLink);
               wrap.appendChild(bar);
             }
@@ -3201,7 +4084,7 @@
         } else {
           const img = document.createElement("img");
           img.src = item.src;
-          img.alt = proj.title;
+          img.alt = titleText;
           wrap.appendChild(img);
         }
 
@@ -3226,6 +4109,94 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
     });
+
+    /* ============================================================
+       APPLY LANGUAGE & RTL / LTR SWITCHING
+    ============================================================ */
+    function applyLanguage(lang) {
+      currentLang = lang === "ar" ? "ar" : "en";
+      localStorage.setItem("ae_lang", currentLang);
+
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.title = t("page_title");
+
+      // Plain text elements
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (TRANSLATIONS[currentLang][key] !== undefined) {
+          el.textContent = t(key);
+        }
+      });
+
+      // Rich HTML elements
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (TRANSLATIONS[currentLang][key] !== undefined) {
+          el.innerHTML = t(key);
+        }
+      });
+
+      // Language buttons
+      document.querySelectorAll(".lang-btn-text").forEach((span) => {
+        span.textContent = t("lang_switch_label");
+      });
+
+      // Tooltips & aria labels
+      ["toggle-music", "mobile-toggle-music"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.title = t("music_tooltip");
+          el.setAttribute("aria-label", t("music_tooltip"));
+        }
+      });
+      ["toggle-sfx", "mobile-toggle-sfx"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.title = t("sfx_tooltip");
+          el.setAttribute("aria-label", t("sfx_tooltip"));
+        }
+      });
+
+      const peekEl = document.getElementById("peeking-rooster");
+      if (peekEl) peekEl.title = t("peeking_title");
+
+      // Mirror tunnel arrows intuitively for RTL/LTR
+      const prevArrow = document.getElementById("tunnel-prev");
+      const nextArrow = document.getElementById("tunnel-next");
+      if (prevArrow && nextArrow) {
+        prevArrow.textContent = currentLang === "ar" ? "›" : "‹";
+        nextArrow.textContent = currentLang === "ar" ? "‹" : "›";
+      }
+
+      refreshAllVideoSoundLabels();
+      renderServices();
+      renderProjects(currentFilter);
+      updateTunnel(tunnelIdx, 0, 0, false);
+
+      // Refresh open lightbox metadata if currently open
+      if (lightbox.classList.contains("open")) {
+        const proj = PROJECTS_DATA[activeLightboxIdx];
+        document.getElementById("lb-meta").textContent = `${t("lb_meta_prefix")} ${String(proj.id).padStart(2, "0")}`;
+        document.getElementById("lb-category-pill").textContent = getCategoryLabel(proj.category);
+        document.getElementById("lb-title").textContent = getProjectTitle(proj);
+        document.getElementById("lb-description").textContent = getProjectSummary(proj);
+      }
+    }
+
+    function handleLanguageToggle(e) {
+      const nextLang = currentLang === "en" ? "ar" : "en";
+      applyLanguage(nextLang);
+      triggerFeatherBurst(e.clientX || window.innerWidth / 2, e.clientY || 40, 18, true);
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", handleLanguageToggle);
+    document.getElementById("mobile-lang-toggle").addEventListener("click", handleLanguageToggle);
+
+    // Initialize UI & Saved Language
+    applyLanguage(currentLang);
+    resolveProjectThumbnails();
 
     // Peeking Rooster & Footer Controls
     const peekingRooster = document.getElementById("peeking-rooster");
@@ -3289,4 +4260,3 @@
   </script>
 </body>
 </html>
-```
