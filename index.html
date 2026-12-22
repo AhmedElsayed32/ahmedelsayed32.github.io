@@ -483,7 +483,7 @@
     .lightbox-pdf-frame { width: 100%; height: 78vh !important; aspect-ratio: auto !important; background: #1a0b36; }
     .lightbox-pdf-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 18px; background: rgba(58, 10, 122, 0.85); border-top: 1px solid rgba(255, 255, 255, 0.18); }
 
-    /* CONTACT & FOOTER (EXACT 4-LINE BOLD HEADLINE + MEDIUM BALANCED GAP) */
+    /* CONTACT & FOOTER */
     .contact-section { padding: 40px 0 60px; }
     .contact-banner { position: relative; border-radius: 38px; padding: clamp(30px, 4.8vw, 60px); background: linear-gradient(135deg, #FF6200 0%, #FF9400 42%, #7D2AE8 100%); border: 2px solid rgba(255, 255, 255, 0.35); box-shadow: 0 30px 75px rgba(34, 8, 76, 0.55); overflow: hidden; }
     .contact-grid {
@@ -540,6 +540,7 @@
     .footer-sound-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 5px 10px; font-size: 0.62rem; z-index: 10; }
     .footer-sound-btn:hover { transform: translateX(-50%) scale(1.06); }
     .footer-bottom { margin-top: 28px; padding: 20px 6px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 0.86rem; color: var(--white-soft); }
+    .footer-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
     #peeking-rooster { position: fixed; right: -140px; bottom: 24%; width: 105px; z-index: 450; transition: right 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s ease; filter: drop-shadow(-8px 12px 24px rgba(30, 5, 70, 0.55)); transform: rotate(-32deg); }
     #peeking-rooster.peek { right: -18px; }
     #peeking-rooster:hover { transform: rotate(-18deg) scale(1.12); }
@@ -1011,7 +1012,10 @@
             <img src="assets/logo-a.png" alt="A Logo" style="width:32px; height:32px; object-fit:contain;" />
             <span data-i18n-html="footer_copy">© 2026 <strong>AHMED ELSAYED</strong> — AI Creative Director • <a href="https://www.facebook.com/amazing.media33/" target="_blank" rel="noopener noreferrer" class="amazing-media-link interactive" data-feather="true">AMAZING MEDIA</a></span>
           </div>
-          <button id="back-to-top" class="btn-glass interactive" style="padding:10px 20px; font-size:0.82rem;" data-i18n="footer_top">↑ Back to Top</button>
+          <div class="footer-actions">
+            <button id="replay-intro-btn" class="btn-glass interactive" style="padding:10px 20px; font-size:0.82rem; border-color:rgba(255,194,51,0.52);" type="button" data-i18n="footer_intro">🎬 Main Intro</button>
+            <button id="back-to-top" class="btn-glass interactive" style="padding:10px 20px; font-size:0.82rem;" type="button" data-i18n="footer_top">↑ Back to Top</button>
+          </div>
         </footer>
       </div>
     </section>
@@ -1120,6 +1124,7 @@
         soc_threads: "Threads",
         soc_x: "X (Twitter)",
         footer_copy: `© 2026 <strong>AHMED ELSAYED</strong> — AI Creative Director • ${AMAZING_LINK}`,
+        footer_intro: "🎬 Main Intro",
         footer_top: "↑ Back to Top",
         lb_meta_prefix: "ARCHIVE / FILE",
         lb_prev: "‹ Previous",
@@ -1198,6 +1203,7 @@
         soc_threads: "ثريدز",
         soc_x: "إكس (تويتر)",
         footer_copy: `© 2026 <strong>أحمد السيد (AHMED ELSAYED)</strong> — مخرج إبداعي بالذكاء الاصطناعي • ${AMAZING_LINK}`,
+        footer_intro: "🎬 الواجهة الرئيسية",
         footer_top: "↑ العودة للأعلى",
         lb_meta_prefix: "الأرشيف / ملف",
         lb_prev: "السابق ›",
@@ -1583,20 +1589,42 @@
     introVideo.addEventListener("error", () => { introVideo.style.display = "none"; introFallback.style.display = "block"; });
     introSoundBtn.addEventListener("click", (e) => {
       introVideo.muted = !introVideo.muted;
-      introSoundBtn.textContent = introVideo.muted ? t("intro_unmute") : t("intro_on");
+      if (!introVideo.muted) { introVideo.volume = 1; introVideo.play().catch(() => {}); }
+      refreshAllVideoSoundLabels();
       triggerFeatherBurst(e.clientX, e.clientY, 12, false);
     });
     document.getElementById("enter-experience-btn").addEventListener("click", (e) => {
       introVideo.pause(); introVideo.muted = true;
+      refreshAllVideoSoundLabels();
       sound.startMusic(); sound.playRoosterVoice();
       triggerFeatherBurst(e.clientX, e.clientY, 26, true);
       introOverlay.classList.add("hidden");
     });
     document.getElementById("skip-intro-btn").addEventListener("click", (e) => {
       introVideo.pause(); introVideo.muted = true;
+      refreshAllVideoSoundLabels();
       triggerFeatherBurst(e.clientX, e.clientY, 18, false);
       introOverlay.classList.add("hidden");
     });
+
+    function openMainIntroScreen(e) {
+      muteAllMotionVideos();
+      if (sound.musicEnabled) sound.stopMusic();
+      triggerFeatherBurst(e?.clientX || window.innerWidth / 2, e?.clientY || window.innerHeight / 2, 24, true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      introOverlay.classList.remove("hidden");
+      introVideo.currentTime = 0;
+      introVideo.muted = false;
+      introVideo.volume = 1;
+      introVideo.play().catch(() => {
+        introVideo.muted = true;
+        introVideo.play().catch(() => {});
+        refreshAllVideoSoundLabels();
+      });
+      refreshAllVideoSoundLabels();
+    }
+
+    document.getElementById("replay-intro-btn").addEventListener("click", openMainIntroScreen);
 
     ["toggle-music", "mobile-toggle-music"].forEach((id) => {
       const btn = document.getElementById(id);
