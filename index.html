@@ -384,6 +384,11 @@ html[dir="rtl"] .service-card:hover .service-order-tag{transform:translateX(-3px
 @media (max-width:1360px){.footer-rooster-wrap{display:none}}
 @media (max-width:1024px){body{background-attachment:scroll}.nav-links,.nav-cta-stack{display:none}.mobile-menu-btn{display:inline-flex}.hero-grid,.contact-grid{grid-template-columns:1fr;justify-content:stretch;gap:30px}.social-links-grid{max-width:340px}.hero{padding-top:110px;text-align:center}.hero-subtitle{margin-left:auto;margin-right:auto}.hero-cta-row,.scroll-hint{justify-content:center}.hero-stage{min-height:410px}.orbit-ring-1{width:min(360px,86vw);height:170px}.orbit-ring-2,.hero-glow-orb{width:min(330px,82vw);height:min(330px,82vw)}.tunnel-viewport{height:560px}.tunnel-board-left{transform:translate3d(-165px,-30px,-60px) rotateY(22deg)}.tunnel-board-right{transform:translate3d(165px,-30px,-60px) rotateY(-22deg)}}
 @media (max-width:768px){
+  /* MOBILE INTRO OVERLAY: BUTTONS ~2.5CM DIRECTLY BELOW VIDEO */
+  #intro-overlay{padding:24px 12px;justify-content:center;align-items:center}
+  #intro-video{width:100%;height:auto;max-height:52dvh;flex-shrink:0}
+  .intro-actions{position:relative;bottom:auto;left:auto;transform:none;margin-top:clamp(68px,11dvh,94px);flex-wrap:wrap;width:100%;max-width:94vw;gap:9px;justify-content:center}
+
   .navbar{top:10px;width:95%;padding:7px 10px;gap:6px}.nav-brand{gap:7px;flex:1 1 auto;min-width:0;overflow:hidden}.nav-brand-icon{width:32px;height:32px}
   .nav-brand-name{font-size:clamp(.72rem,3.4vw,.88rem);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis}.nav-brand-role{font-size:clamp(.48rem,2.1vw,.58rem);letter-spacing:.07em;overflow:hidden;text-overflow:ellipsis}
   .navbar .audio-btn{display:none}.nav-controls{gap:6px;flex-shrink:0}.lang-btn{height:34px;padding:0 10px;font-size:.76rem;gap:4px}.mobile-menu-btn{display:inline-flex;width:34px;height:34px;font-size:1.05rem}
@@ -405,7 +410,11 @@ html[dir="rtl"] .service-card:hover .service-order-tag{transform:translateX(-3px
   .tunnel-rooster-wrap{position:relative;left:auto;bottom:auto;transform:none;width:min(215px,60vw);margin:-14px auto -12px}.tunnel-rooster-wrap.running{animation:roosterSprintMobile .45s ease-in-out 2}
   .tunnel-hud{position:relative;left:auto;right:auto;bottom:auto;width:100%;flex-direction:column;align-items:center;text-align:center;gap:16px}
   .tunnel-meta-title{font-size:clamp(1.15rem,5.2vw,1.5rem);margin-bottom:12px}.tunnel-nav{width:100%;justify-content:center;flex-wrap:wrap;gap:10px}.tunnel-dots{width:100%;max-width:100%;justify-content:center;order:3}
-  .contact-banner{border-radius:28px;padding:26px 16px}.contact-headline{font-size:clamp(1.9rem,8.4vw,2.8rem);line-height:.98}.contact-sub{font-size:.95rem}
+  .contact-banner{border-radius:28px;padding:26px 16px}
+  /* MOBILE HEADLINE SIZING SO "SOMETHING" HAS BREATHING ROOM FROM ORANGE BORDER */
+  .contact-headline{font-size:clamp(1.42rem,6.7vw,2.35rem);line-height:1.02}
+  html[dir="rtl"] .contact-headline{font-size:clamp(1.75rem,7.6vw,2.6rem)}
+  .contact-sub{font-size:.95rem}
   .whatsapp-hero-card{width:100%;flex-wrap:nowrap;padding:11px 13px;border-radius:18px;gap:10px}.contact-3d-icons{gap:7px}
   .icon-3d-lg{width:34px;height:34px;border-radius:10px;box-shadow:0 4px 0 var(--icon-depth),0 8px 16px rgba(14,3,34,.52),inset 0 1.5px 2px rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,0,0,.28)}.icon-3d-lg svg{width:18px;height:18px}
   .whatsapp-label{font-size:clamp(.5rem,2.1vw,.66rem);letter-spacing:.04em}.whatsapp-number{font-size:clamp(.78rem,3.65vw,1.12rem)}
@@ -415,7 +424,7 @@ html[dir="rtl"] .service-card:hover .service-order-tag{transform:translateX(-3px
   .footer-youtube-btn .icon-3d{width:32px;height:32px;border-radius:9px;margin-bottom:4px;box-shadow:0 4px 0 var(--icon-depth),0 8px 16px rgba(14,3,34,.55),inset 0 1.5px 2px rgba(255,255,255,.62),inset 0 -2px 4px rgba(0,0,0,.28)}.footer-youtube-btn .icon-3d svg{width:19px;height:19px}
   .order-card{padding:24px 18px 22px;border-radius:24px}#peeking-rooster{width:72px;bottom:14%}.lightbox-bar{padding:12px 14px}.lightbox-content{padding:22px 14px 44px}.lb-btn{padding:8px 13px;font-size:.78rem}
 }
-@media (max-width:480px){#intro-overlay{padding:10px 0 116px}.intro-actions{flex-wrap:wrap;width:92vw;gap:8px;bottom:12px}.intro-actions .btn-primary,.intro-actions .btn-glass{padding:9px 14px;font-size:.75rem;gap:6px}.eyebrow-pill{font-size:.68rem;padding:7px 13px}.scroll-hint{font-size:.7rem}.project-body{padding:16px}.project-body h3{font-size:.98rem}.filter-btn{padding:9px 15px;font-size:.8rem}}
+@media (max-width:480px){.intro-actions .btn-primary,.intro-actions .btn-glass{padding:9px 14px;font-size:.75rem;gap:6px}.eyebrow-pill{font-size:.68rem;padding:7px 13px}.scroll-hint{font-size:.7rem}.project-body{padding:16px}.project-body h3{font-size:.98rem}.filter-btn{padding:9px 15px;font-size:.8rem}}
 @media (max-width:375px){.whatsapp-hero-card{padding:9px 10px;gap:8px}.icon-3d-lg{width:30px;height:30px;border-radius:9px}.icon-3d-lg svg{width:16px;height:16px}.whatsapp-number{font-size:clamp(.72rem,3.5vw,.95rem)}.footer-actions{gap:6px}.footer-action-btn{height:34px;padding:0 9px;font-size:.66rem}.footer-youtube-btn{height:34px}.footer-youtube-btn .icon-3d{width:30px;height:30px}.footer-youtube-btn .icon-3d svg{width:17px;height:17px}}
 </style>
 </head>
@@ -927,7 +936,6 @@ document.getElementById("mobile-menu-toggle").addEventListener("click",(e)=>{set
 document.getElementById("mobile-drawer-close").addEventListener("click",(e)=>{setMobileDrawer(false);triggerFeatherBurst(e.clientX,e.clientY,14,false);});
 document.querySelectorAll(".mobile-nav-link").forEach((l)=>l.addEventListener("click",(e)=>{setMobileDrawer(false);triggerFeatherBurst(e.clientX,e.clientY,16,true);}));
 
-/* ORDER SERVICE MODAL (WEB3FORMS + WHATSAPP + ANIMATED CHECKMARK) */
 const orderModal=document.getElementById("order-modal"),orderFormView=document.getElementById("order-form-view"),orderSuccess=document.getElementById("order-success"),orderForm=document.getElementById("order-form"),orderServiceSel=document.getElementById("order-service"),orderError=document.getElementById("order-error"),orderNameIn=document.getElementById("order-name"),orderWaIn=document.getElementById("order-whatsapp"),orderNotesIn=document.getElementById("order-notes"),orderWaDirect=document.getElementById("order-wa-direct");
 let selectedServiceIdx=0;
 function populateOrderServices(){
