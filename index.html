@@ -88,11 +88,22 @@
     .social-pill:hover .icon-3d svg, .social-pill:hover .icon-3d img, .btn-behance-inline:hover .icon-3d svg, .contact-icon-action:hover .icon-3d svg, .footer-youtube-btn:hover .icon-3d svg { transform: scale(1.08); }
     .btn-behance-inline { gap: 11px; }
 
-    /* FOOTER 3D YOUTUBE BUTTON */
-    .footer-youtube-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 13px; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+    /* FOOTER ACTIONS & 3D YOUTUBE BUTTON (SAME HEIGHT & LEVEL) */
+    .footer-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .footer-action-btn {
+      height: 42px; padding: 0 20px; font-size: .82rem; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .footer-youtube-btn {
+      height: 42px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      border-radius: 12px; transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+    }
     .footer-youtube-btn:hover { animation: iconBounce .55s cubic-bezier(.34,1.56,.64,1); }
-    .footer-youtube-btn .icon-3d { width: 42px; height: 42px; border-radius: 12px; box-shadow: 0 5px 0 var(--icon-depth), 0 10px 22px rgba(14,3,34,.58), inset 0 2px 2px rgba(255,255,255,.62), inset 0 -3px 5px rgba(0,0,0,.28); }
-    .footer-youtube-btn .icon-3d svg { width: 24px; height: 24px; }
+    .footer-youtube-btn .icon-3d {
+      width: 38px; height: 38px; border-radius: 11px; margin-bottom: 4px;
+      box-shadow: 0 4px 0 var(--icon-depth), 0 10px 20px rgba(14,3,34,.55), inset 0 2px 2px rgba(255,255,255,.62), inset 0 -3px 5px rgba(0,0,0,.28);
+    }
+    .footer-youtube-btn .icon-3d svg { width: 22px; height: 22px; }
 
     /* RTL REFINEMENTS */
     html[dir="rtl"] body, html[dir="rtl"] .nav-brand-name, html[dir="rtl"] .nav-brand-role, html[dir="rtl"] .eyebrow-pill,
@@ -190,7 +201,7 @@
     .nav-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; min-width: 0; }
     .nav-brand-icon { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 4px 12px rgba(255,115,0,.35)); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
     .nav-brand:hover .nav-brand-icon { transform: rotate(-8deg) scale(1.12); }
-    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.05; min-width: 0; }
     .nav-brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: .04em; color: var(--pure-white); white-space: nowrap; }
     .nav-brand-name span { background: var(--grad-text-orange); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .nav-brand-role { font-size: .66rem; font-weight: 700; letter-spacing: .16em; color: var(--white-soft); text-transform: uppercase; white-space: nowrap; }
@@ -467,7 +478,6 @@
     .footer-sound-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 5px 10px; font-size: .62rem; z-index: 10; }
     .footer-sound-btn:hover { transform: translateX(-50%) scale(1.06); }
     .footer-bottom { margin-top: 28px; padding: 20px 6px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: .86rem; color: var(--white-soft); }
-    .footer-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
     #peeking-rooster { position: fixed; right: -140px; bottom: 24%; width: 105px; z-index: 450; transition: right .55s cubic-bezier(.34,1.56,.64,1), transform .3s ease; filter: drop-shadow(-8px 12px 24px rgba(30,5,70,.55)); transform: rotate(-32deg); }
     #peeking-rooster.peek { right: -18px; }
     #peeking-rooster:hover { transform: rotate(-18deg) scale(1.12); }
@@ -533,14 +543,17 @@
       .tunnel-board-right { transform: translate3d(165px, -30px, -60px) rotateY(-22deg); }
     }
     @media (max-width: 768px) {
-      .navbar { top: 10px; width: 94%; padding: 8px 12px; gap: 8px; }
-      .nav-brand { gap: 8px; }
-      .nav-brand-icon { width: 36px; height: 36px; }
-      .nav-brand-name { font-size: .9rem; }
-      .nav-brand-role { font-size: .58rem; }
+      /* NAVBAR MOBILE FIX: ENSURE HAMBURGER MENU VISIBLE IN BOTH EN & AR */
+      .navbar { top: 10px; width: 95%; padding: 7px 10px; gap: 6px; }
+      .nav-brand { gap: 7px; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+      .nav-brand-icon { width: 32px; height: 32px; }
+      .nav-brand-name { font-size: clamp(.72rem, 3.4vw, .88rem); letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; }
+      .nav-brand-role { font-size: clamp(.48rem, 2.1vw, .58rem); letter-spacing: .07em; overflow: hidden; text-overflow: ellipsis; }
       .navbar .audio-btn { display: none; }
-      .lang-btn { height: 38px; padding: 0 12px; font-size: .8rem; }
-      .mobile-menu-btn { width: 38px; height: 38px; }
+      .nav-controls { gap: 6px; flex-shrink: 0; }
+      .lang-btn { height: 34px; padding: 0 10px; font-size: .76rem; gap: 4px; }
+      .mobile-menu-btn { display: inline-flex; width: 34px; height: 34px; font-size: 1.05rem; }
+
       .section-pad { padding: 72px 0; }
       .tunnel-section { padding: 64px 0 72px; }
       .hero { min-height: auto; padding: 96px 0 54px; }
@@ -555,11 +568,14 @@
       .drag-badge { right: 4px; bottom: 4px; padding: 7px 12px; font-size: .66rem; }
       html[dir="rtl"] .hero-sound-btn { left: auto; right: 4px; }
       html[dir="rtl"] .drag-badge { right: auto; left: 4px; }
-      .portrait-stage-frameless { margin-bottom: 26px; }
-      .portrait-controls { margin-top: -7px; padding: 12px 14px; border-radius: 15px; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .portrait-controls .video-sound-btn { grid-column: 1; grid-row: 1; justify-self: start; padding: 8px 12px; font-size: .68rem; }
-      .portrait-controls .replay-scene-btn { grid-column: 2; grid-row: 1; justify-self: end; padding: 8px 12px; font-size: .68rem; }
-      .portrait-controls .portrait-contact-btn { grid-column: 1 / -1; grid-row: 2; justify-self: center; padding: 9px 24px; font-size: .78rem; }
+
+      /* SLIM MEDIUM-HEIGHT ORANGE BAR ON MOBILE */
+      .portrait-stage-frameless { margin-bottom: 24px; }
+      .portrait-controls { margin-top: -6px; padding: 8px 10px; border-radius: 13px; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+      .portrait-controls .video-sound-btn { grid-column: 1; grid-row: 1; justify-self: start; padding: 6px 10px; font-size: .63rem; gap: 5px; line-height: 1.2; }
+      .portrait-controls .replay-scene-btn { grid-column: 2; grid-row: 1; justify-self: end; padding: 6px 10px; font-size: .63rem; line-height: 1.2; }
+      .portrait-controls .portrait-contact-btn { grid-column: 1 / -1; grid-row: 2; justify-self: center; padding: 6px 20px; font-size: .72rem; line-height: 1.2; }
+
       .stats-row, .services-grid, .projects-grid { grid-template-columns: 1fr; gap: 16px; }
       .archive-header { flex-direction: column; align-items: flex-start; gap: 14px; }
       .tunnel-viewport { height: auto; min-height: 540px; border-radius: 26px; padding: 62px 16px 22px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; }
@@ -582,7 +598,15 @@
       .icon-3d-lg svg { width: 22px; height: 22px; }
       .social-links-grid { max-width: 100%; }
       .social-pill { padding: 9px 14px; font-size: .88rem; }
+
+      /* FOOTER 3 BUTTONS ON ONE SINGLE ROW & SAME HEIGHT ON MOBILE */
       .footer-bottom { flex-direction: column; text-align: center; justify-content: center; }
+      .footer-actions { width: 100%; flex-wrap: nowrap; gap: 8px; justify-content: center; align-items: center; }
+      .footer-action-btn { height: 36px; padding: 0 11px; font-size: .72rem; gap: 5px; }
+      .footer-youtube-btn { height: 36px; }
+      .footer-youtube-btn .icon-3d { width: 32px; height: 32px; border-radius: 9px; margin-bottom: 4px; box-shadow: 0 4px 0 var(--icon-depth), 0 8px 16px rgba(14,3,34,.55), inset 0 1.5px 2px rgba(255,255,255,.62), inset 0 -2px 4px rgba(0,0,0,.28); }
+      .footer-youtube-btn .icon-3d svg { width: 19px; height: 19px; }
+
       #peeking-rooster { width: 72px; bottom: 14%; }
       .lightbox-bar { padding: 12px 14px; }
       .lightbox-content { padding: 22px 14px 44px; }
@@ -597,6 +621,13 @@
       .project-body { padding: 16px; }
       .project-body h3 { font-size: .98rem; }
       .filter-btn { padding: 9px 15px; font-size: .8rem; }
+    }
+    @media (max-width: 375px) {
+      .footer-actions { gap: 6px; }
+      .footer-action-btn { height: 34px; padding: 0 9px; font-size: .66rem; }
+      .footer-youtube-btn { height: 34px; }
+      .footer-youtube-btn .icon-3d { width: 30px; height: 30px; }
+      .footer-youtube-btn .icon-3d svg { width: 17px; height: 17px; }
     }
   </style>
 </head>
@@ -940,8 +971,8 @@
                 <svg viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19C2 8.77 2 12 2 12s0 3.23.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.23 22 12 22 12s0-3.23-.42-4.81zM10 15.1V8.9L15.4 12 10 15.1z" fill="#FFFFFF"/></svg>
               </span>
             </a>
-            <button id="replay-intro-btn" class="btn-glass interactive" style="padding:10px 20px; font-size:.82rem; border-color:rgba(255,194,51,.52);" type="button" data-i18n="footer_intro">🎬 Main Intro</button>
-            <button id="back-to-top" class="btn-glass interactive" style="padding:10px 20px; font-size:.82rem;" type="button" data-i18n="footer_top">↑ Back to Top</button>
+            <button id="replay-intro-btn" class="btn-glass footer-action-btn interactive" style="border-color:rgba(255,194,51,.52);" type="button" data-i18n="footer_intro">🎬 Main Intro</button>
+            <button id="back-to-top" class="btn-glass footer-action-btn interactive" type="button" data-i18n="footer_top">↑ Back to Top</button>
           </div>
         </footer>
       </div>
