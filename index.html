@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloudflare.com https://*.cloudflare.com; style-src 'self' 'unsafe-inline' https://googleapis.com https://*.googleapis.com; font-src 'self' data: https://gstatic.com https://*.gstatic.com; img-src 'self' data: blob: https://ahmedelsayed32.github.io; media-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com https://wa.me; frame-src 'self'; form-action 'self' https://api.web3forms.com https://wa.me; object-src 'none'; base-uri 'self';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<script>(function(){if(window.top!==window.self){try{if(window.top.location.hostname!==window.self.location.hostname){window.top.location.replace(window.self.location.href);}}catch(e){document.documentElement.style.display="none";try{window.top.location=window.self.location.href;}catch(_){}}}})();</script>
 <title>Ahmed Elsayed — AI Creative Director & Visual Designer</title>
 <meta name="description" content="Egyptian AI Creative Director & Multidisciplinary Visual Designer specializing in AI Advertising, Cinematic CGI, Motion Graphics & Brand Identity. Creative Director at AMAZING MEDIA." />
 <link rel="canonical" href="https://ahmedelsayed32.github.io/" />
@@ -78,7 +81,7 @@ main{width:100%;overflow-x:hidden}
 .footer-youtube-btn:hover{animation:iconBounce .55s cubic-bezier(.34,1.56,.64,1)}
 .footer-youtube-btn .icon-3d{width:38px;height:38px;border-radius:11px;margin-bottom:4px;box-shadow:0 4px 0 var(--icon-depth),0 10px 20px rgba(14,3,34,.55),inset 0 2px 2px rgba(255,255,255,.62),inset 0 -3px 5px rgba(0,0,0,.28)}
 .footer-youtube-btn .icon-3d svg{width:22px;height:22px}
-html[dir="rtl"] body,html[dir="rtl"] .nav-brand-name,html[dir="rtl"] .nav-brand-role,html[dir="rtl"] .eyebrow-pill,html[dir="rtl"] .hero-title,html[dir="rtl"] .section-title,html[dir="rtl"] .btn-primary,html[dir="rtl"] .btn-glass,html[dir="rtl"] .btn-order-glow,html[dir="rtl"] .scroll-hint,html[dir="rtl"] .drag-badge,html[dir="rtl"] .video-sound-btn,html[dir="rtl"] .replay-scene-btn,html[dir="rtl"] .portrait-contact-btn,html[dir="rtl"] .stat-label,html[dir="rtl"] .service-num,html[dir="rtl"] .tunnel-meta-cat,html[dir="rtl"] .tunnel-board-overlay small,html[dir="rtl"] .project-cat-tag,html[dir="rtl"] .video-badge,html[dir="rtl"] .lightbox-title-meta,html[dir="rtl"] .contact-headline,html[dir="rtl"] .mobile-drawer a,html[dir="rtl"] .whatsapp-label,html[dir="rtl"] .order-modal-title,html[dir="rtl"] .order-field label,html[dir="rtl"] .global-stats-label,html[dir="rtl"] .tunnel-wheel-hint,html[dir="rtl"] .folder-badge,html[dir="rtl"] .folder-count-pill{letter-spacing:0!important;text-transform:none}
+html[dir="rtl"] body,html[dir="rtl"] .nav-brand-name,html[dir="rtl"] .nav-brand-role,html[dir="rtl"] .eyebrow-pill,html[dir="rtl"] .hero-title,html[dir="rtl"] .section-title,html[dir="rtl"] .btn-primary,html[dir="rtl"] .btn-glass,html[dir="rtl"] .btn-order-glow,html[dir="rtl"] .scroll-hint,html[dir="rtl"] .drag-badge,html[dir="rtl"] .video-sound-btn,html[dir="rtl"] .replay-scene-btn,html[dir="rtl"] .portrait-contact-btn,html[dir="rtl"] .stat-label,html[dir="rtl"] .service-num,html[dir="rtl"] .tunnel-meta-cat,html[dir="rtl"] .tunnel-board-overlay small,html[dir="rtl"] .project-cat-tag,html[dir="rtl"] .video-badge,html[dir="rtl"] .lightbox-title-meta,html[dir="rtl"] .contact-headline,html[dir="rtl"] .mobile-drawer a,html[dir="rtl"] .whatsapp-label,html[dir="rtl"] .order-modal-title,html[dir="rtl"] .order-field label,html[dir="rtl"] .global-stats-label,html[dir="rtl"] .tunnel-wheel-hint,html[dir="rtl"] .folder-badge,html[dir="rtl"] .folder-count-pill,html[dir="rtl"] .brands-hover-hint{letter-spacing:0!important;text-transform:none}
 html[dir="rtl"] .hero-title,html[dir="rtl"] .section-title,html[dir="rtl"] .contact-headline,html[dir="rtl"] .tunnel-meta-title,html[dir="rtl"] .lightbox-header h2,html[dir="rtl"] .order-modal-title{line-height:1.2}
 html[dir="rtl"] .nav-brand-text{line-height:1.25}
 html[dir="rtl"] .nav-links a::after{transform-origin:left}
@@ -232,6 +235,22 @@ section{position:relative;z-index:2}
 .why-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
 .why-pill{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,194,51,.42);font-size:.88rem;font-weight:700;color:var(--pure-white);display:inline-flex;align-items:center;gap:8px}
 .why-pill span{color:var(--logo-gold)}
+.brands-reveal-zone{position:relative;width:100%;max-width:1120px;margin:30px auto 0;padding:18px 8px;border-radius:26px}
+.brands-hover-hint{display:none}
+.brands-logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
+.brands-logo-card{position:relative;display:flex;align-items:center;justify-content:center;height:80px;padding:4px;overflow:hidden;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:all .45s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}
+.brands-logo-card img{max-width:none!important;max-height:none!important;width:92%!important;height:88%!important;object-fit:contain!important;transform:scale(1.35);transition:transform .3s ease,filter .3s ease}
+.brands-logo-card:hover{background:rgba(255,255,255,.11);border-color:rgba(255,194,51,.55);box-shadow:0 10px 26px rgba(155,48,255,.32),0 0 20px rgba(255,115,0,.36);transform:translateY(-4px) scale(1.08)!important;transition-delay:0ms!important}
+.brands-logo-card:hover img{transform:scale(1.48);filter:drop-shadow(0 4px 12px rgba(255,148,0,.35))}
+@media (min-width:769px){
+  .brands-reveal-zone{min-height:348px;display:flex;align-items:center;justify-content:center}
+  .brands-logo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .brands-hover-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,194,51,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(255,255,255,.72);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .38s cubic-bezier(.16,1,.3,1),transform .38s cubic-bezier(.16,1,.3,1)}
+  .brands-hover-hint-dot{width:7px;height:7px;border-radius:50%;background:var(--grad-brand);box-shadow:0 0 10px rgba(255,115,0,.7);flex-shrink:0}
+  .brands-reveal-zone:hover .brands-hover-hint,.brands-reveal-zone:focus-within .brands-hover-hint{opacity:0;transform:translate(-50%,-50%) scale(.92)}
+  .brands-reveal-zone .brands-logo-card{flex:0 0 calc((100% - 70px) / 6);width:calc((100% - 70px) / 6);height:95px;opacity:0;transform:translateY(15px) scale(.95);pointer-events:none;transition-delay:0ms}
+  .brands-reveal-zone:hover .brands-logo-card,.brands-reveal-zone:focus-within .brands-logo-card{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;transition-delay:calc(var(--i,0) * 28ms)}
+}
 .section-header-center{text-align:center;max-width:760px;margin:0 auto 56px}
 .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .service-card{position:relative;padding:28px 24px;border-radius:26px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);transition:transform .28s cubic-bezier(.34,1.56,.64,1),border-color .28s,background .28s;overflow:hidden;will-change:transform;display:flex;flex-direction:column}
@@ -502,6 +521,10 @@ html[dir="rtl"] .tunnel-header-right{align-items:flex-start}
   .portrait-controls .video-sound-btn{grid-column:1;grid-row:1;justify-self:start;padding:6px 10px;font-size:.63rem;gap:5px;line-height:1.2}
   .portrait-controls .replay-scene-btn{grid-column:2;grid-row:1;justify-self:end;padding:6px 10px;font-size:.63rem;line-height:1.2}
   .portrait-controls .portrait-contact-btn{grid-column:1/-1;grid-row:2;justify-self:center;padding:6px 20px;font-size:.72rem;line-height:1.2}
+  .brands-reveal-zone{margin-top:26px;padding:6px 0}
+  .brands-hover-hint{display:none}
+  .brands-logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .brands-logo-card{width:auto;height:76px;opacity:1;transform:none;pointer-events:auto;padding:4px;border-radius:14px}
   .stats-row,.services-grid,.projects-grid{grid-template-columns:1fr;gap:16px}.archive-header{flex-direction:column;align-items:flex-start;gap:14px}
   .tunnel-viewport{height:auto;min-height:540px;border-radius:26px;padding:18px 16px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px}
   .tunnel-header-bar{width:100%;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:4px}
@@ -538,7 +561,7 @@ html[dir="rtl"] .tunnel-header-right{align-items:flex-start}
   .order-modal-title{padding-inline-end:0}
   #peeking-rooster{width:72px;bottom:14%}.lightbox-bar{padding:12px 14px}.lightbox-content{padding:22px 14px 44px}.lb-btn{padding:8px 13px;font-size:.78rem}
 }
-@media (max-width:480px){.intro-actions .btn-primary,.intro-actions .btn-glass{padding:9px 14px;font-size:.75rem;gap:6px}.eyebrow-pill{font-size:.68rem;padding:7px 13px}.order-card .eyebrow-pill{font-size:.62rem;padding:5px 10px}.scroll-hint{font-size:.7rem}.project-body{padding:16px 16px 12px}.project-body h3{font-size:.98rem}.filter-btn{padding:9px 15px;font-size:.8rem}}
+@media (max-width:480px){.brands-logo-grid{grid-template-columns:repeat(3,1fr);gap:9px}.intro-actions .btn-primary,.intro-actions .btn-glass{padding:9px 14px;font-size:.75rem;gap:6px}.eyebrow-pill{font-size:.68rem;padding:7px 13px}.order-card .eyebrow-pill{font-size:.62rem;padding:5px 10px}.scroll-hint{font-size:.7rem}.project-body{padding:16px 16px 12px}.project-body h3{font-size:.98rem}.filter-btn{padding:9px 15px;font-size:.8rem}}
 @media (max-width:375px){.folder-header-bar{padding:10px 10px;gap:7px}.folder-header-left{gap:7px}.folder-back-btn{padding:6px 9px;font-size:.68rem}.folder-header-title{font-size:.72rem}.folder-header-sub{font-size:.62rem}.folder-count-pill{padding:5px 8px;font-size:.58rem}.global-stats-badge{padding:7px 10px;gap:5px;font-size:clamp(9.2px,2.6vw,10.5px)}.global-stats-item strong{font-size:clamp(10px,2.85vw,11.5px)}.global-stats-label{font-size:clamp(8.8px,2.4vw,10px)}.engage-bar,.project-card .engage-bar,.tunnel-engage-wrap .engage-bar,.lb-engage-wrap .engage-bar{padding:5px 8px;gap:4px}.engage-actions{gap:4px}.engage-views,.lb-engage-wrap .engage-views{padding:3px 6px;font-size:10px}.engage-btn,.lb-engage-wrap .engage-btn{padding:4px 6px;gap:3px;font-size:10px}.whatsapp-hero-card{padding:9px 10px;gap:8px}.icon-3d-lg{width:30px;height:30px;border-radius:9px}.icon-3d-lg svg{width:16px;height:16px}.whatsapp-number{font-size:clamp(.72rem,3.5vw,.95rem)}.footer-actions{gap:6px}.footer-action-btn{height:34px;padding:0 9px;font-size:.66rem}.footer-youtube-btn{height:34px}.footer-youtube-btn .icon-3d{width:30px;height:30px}.footer-youtube-btn .icon-3d svg{width:17px;height:17px}}
 </style>
 </head>
@@ -670,6 +693,13 @@ html[dir="rtl"] .tunnel-header-right{align-items:flex-start}
           <div class="why-pill"><span>✓</span> <bdi data-i18n="pill_4">On-Time Delivery</bdi></div>
           <div class="why-pill"><span>✓</span> <bdi data-i18n="pill_5">Worldwide Collaboration</bdi></div>
         </div>
+      </div>
+      <div class="brands-reveal-zone reveal" id="brands-reveal-zone" aria-label="Trusted Brands & Clients">
+        <div class="brands-hover-hint" aria-hidden="true">
+          <span class="brands-hover-hint-dot"></span>
+          <span data-i18n="brands_hover_hint">Hover to reveal trusted brands</span>
+        </div>
+        <div class="brands-logo-grid" id="brands-logo-grid"></div>
       </div>
     </div>
   </section>
@@ -823,10 +853,11 @@ html[dir="rtl"] .tunnel-header-right{align-items:flex-start}
       <h2 class="order-modal-title" id="order-modal-heading" data-i18n-html="order_title">BOOK YOUR <span class="text-gradient-orange">SERVICE.</span></h2>
       <p class="order-modal-sub" data-i18n="order_sub">Fill in your details below — your request arrives directly on our email & WhatsApp.</p>
       <form id="order-form" class="order-form" novalidate>
-        <div class="order-field"><label for="order-name" data-i18n="order_name_lbl">Full Name *</label><input type="text" id="order-name" name="name" required autocomplete="name" placeholder="Enter your full name" /></div>
-        <div class="order-field"><label for="order-whatsapp" data-i18n="order_wa_lbl">WhatsApp Number *</label><input type="tel" id="order-whatsapp" name="whatsapp" required autocomplete="tel" dir="ltr" placeholder="+20 1XX XXX XXXX" /></div>
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="order-field"><label for="order-name" data-i18n="order_name_lbl">Full Name *</label><input type="text" id="order-name" name="name" required maxlength="120" autocomplete="name" placeholder="Enter your full name" /></div>
+        <div class="order-field"><label for="order-whatsapp" data-i18n="order_wa_lbl">WhatsApp Number *</label><input type="tel" id="order-whatsapp" name="whatsapp" required maxlength="30" autocomplete="tel" dir="ltr" placeholder="+20 1XX XXX XXXX" /></div>
         <div class="order-field"><label for="order-service" data-i18n="order_srv_lbl">Select Service *</label><select id="order-service" name="service" required></select></div>
-        <div class="order-field"><label for="order-notes" data-i18n="order_notes_lbl">Project Brief / Notes (Optional)</label><textarea id="order-notes" name="message" placeholder="Tell us briefly about your brand, goals, or timeline..."></textarea></div>
+        <div class="order-field"><label for="order-notes" data-i18n="order_notes_lbl">Project Brief / Notes (Optional)</label><textarea id="order-notes" name="message" maxlength="600" placeholder="Tell us briefly about your brand, goals, or timeline..."></textarea></div>
         <div id="order-error" class="order-error" role="alert"></div>
         <button type="submit" id="order-submit-btn" class="btn-primary order-submit-btn interactive" data-i18n="order_submit">✦ Confirm & Send Order</button>
       </form>
@@ -885,6 +916,7 @@ const TRANSLATIONS={
     about_bio2:"I don't use AI simply to generate visuals. I integrate it into a complete creative workflow — from concept development and visual direction to AI generation, CGI, animation, editing, sound, and final delivery.",
     stat_clients:"Global Clients & Brands",stat_disciplines:"Creative Disciplines",stat_remote:"Worldwide Remote",
     pill_1:"AI-Powered Production",pill_2:"Cinematic Storytelling",pill_3:"Concept to Final Output",pill_4:"On-Time Delivery",pill_5:"Worldwide Collaboration",
+    brands_hover_hint:"Hover to reveal trusted brands",
     services_eyebrow:"WHAT I DO",services_title:'FULL-SPECTRUM <span class="text-gradient-orange">CREATIVE PRODUCTION.</span>',
     services_desc:"Click any discipline to order it instantly — every project blends strategic creative direction with cutting-edge AI, CGI, and design craft.",srv_order_cta:"Order This Service ↗",
     showcase_eyebrow:"INTERACTIVE 3D WORLD",showcase_title:'FEATURED <span class="text-gradient-orange">SHOWCASE.</span>',
@@ -924,6 +956,7 @@ const TRANSLATIONS={
     about_bio2:"لا أستخدم الذكاء الاصطناعي لمجرد توليد صور عادية، بل أدمجه داخل منظومة إبداعية متكاملة — تبدأ من تطوير الفكرة والتوجيه البصري، مروراً بالتوليد بالذكاء الاصطناعي والـ CGI والأنيميشن والمونتاج والصوت، وحتى التسليم النهائي بأعلى جودة.",
     stat_clients:"عميل وعلامة تجارية عالمية",stat_disciplines:"تخصصات إبداعية",stat_remote:"عمل عن بُعد حول العالم",
     pill_1:"إنتاج مدعوم بالذكاء الاصطناعي",pill_2:"سرد بصري سينمائي",pill_3:"من الفكرة حتى التسليم النهائي",pill_4:"التزام تام بالمواعيد",pill_5:"تعاون عالمي عن بُعد",
+    brands_hover_hint:"مرر الماوس لاستعراض شركاء النجاح",
     services_eyebrow:"ماذا أقدم",services_title:'إنتاج إبداعي <span class="text-gradient-orange">متكامل الأبعاد.</span>',
     services_desc:"اضغط على أي خدمة لطلبها مباشرة — كل مشروع يمزج بين التوجيه الإبداعي الاستراتيجي وأحدث تقنيات الذكاء الاصطناعي والـ CGI وفنون التصميم.",srv_order_cta:"اطلب هذه الخدمة ↗",
     showcase_eyebrow:"عالم تفاعلي ثلاثي الأبعاد",showcase_title:'معرض <span class="text-gradient-orange">الأعمال المميزة.</span>',
@@ -955,6 +988,15 @@ const t=(k)=>(TRANSLATIONS[currentLang]&&TRANSLATIONS[currentLang][k])||TRANSLAT
 const getCategoryLabel=(c)=>currentLang==="ar"?(CATEGORY_AR[c]||c):c;
 const getProjectTitle=(p)=>currentLang==="ar"&&p.titleAr?p.titleAr:p.title;
 const getProjectSummary=(p)=>currentLang==="ar"&&p.summaryAr?p.summaryAr:p.summary;
+
+function sanitizeTextInput(value,maxLen=300,allowNewlines=false){
+  let clean=String(value??"").replace(/[<>]/g,"");
+  clean=allowNewlines?clean.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,""):clean.replace(/[\u0000-\u001F\u007F]/g," ").replace(/\s+/g," ");
+  return clean.trim().slice(0,maxLen);
+}
+function sanitizePhoneInput(value){
+  return String(value??"").replace(/[^\d+\-\s()]/g,"").replace(/\s+/g," ").trim().slice(0,30);
+}
 
 function createSocialMediaProject({id,title,titleAr,fileBase,coverBase,summary,summaryAr,behanceUrl,accent}){
   const exts=[".png",".jpg",".jpeg",".webp"],build=(b)=>{const l=exts.map((e)=>`assets/social-media/${b}${e}`),n=b.replace(/\s{2,}/g," ");if(n!==b)exts.forEach((e)=>l.push(`assets/social-media/${n}${e}`));return l;};
@@ -1094,6 +1136,25 @@ const PROJECTS_DATA=[
   createCgiMotionProject({id:28,title:"Social Media Motion Graphics Ads Video Campaign Pro video",titleAr:"حملة إعلانات فيديو موشن جرافيك احترافية للسوشيال ميديا",coverBase:"Social Media Motion Graphics Ads Video Campaign Pro photos cover",videoBase:"Social Media Motion Graphics Ads Video Campaign Pro video",photosBase:"Social Media Motion Graphics Ads Video Campaign Pro photos",summary:"Conversion-focused social media motion graphics ad campaign video engineered with fast pacing, crisp typography, and bold visual hooks.",summaryAr:"فيديو حملة إعلانات موشن جرافيك احترافية للسوشيال ميديا مصمم بإيقاع سريع وتايبوجرافي واضح لجذب الانتباه وتحقيق أعلى نتائج.",behanceUrl:"https://www.behance.net/gallery/248132301/Social-Media-Motion-Graphics-Ads-Video-Campaign-Pro",accent:"#9D4EDD"}),
   createCgiMotionProject({id:29,title:"Motion Graphic Promo Grammar Course Creative video",titleAr:"فيديو برومو موشن جرافيك إبداعي لكورس القواعد (Grammar Course)",coverBase:"Motion Graphic Promo Grammar Course Creative photos cover",videoBase:"Motion Graphic Promo Grammar Course Creative video",photosBase:"Motion Graphic Promo Grammar Course Creative photos",summary:"Engaging educational motion graphic promo video created for a creative grammar course with playful animation and clear visual hierarchy.",summaryAr:"فيديو برومو موشن جرافيك تعليمي جذاب صُمم لكورس القواعد بأسلوب تحريك ممتع وتسلسل بصري واضح ومقنع.",behanceUrl:"https://www.behance.net/gallery/246490243/Motion-Graphic-Promo-Grammar-Course-Creative",accent:"#7B2CBF"}),
   createCgiMotionProject({id:30,title:"CGI Promo Video for Al Khayal Co Creative Studio video",titleAr:"فيديو برومو CGI ثلاثي الأبعاد لشركة الخيال — Creative Studio",coverBase:"CGI Promo Video for Al Khayal Co Creative Studio photos cover",videoBase:"CGI Promo Video for Al Khayal Co Creative Studio video",photosBase:"CGI Promo Video for Al Khayal Co Creative Studio photos",summary:"High-end photorealistic 3D CGI promotional film directed for Al Khayal Co Creative Studio featuring dramatic camera motion and visual polish.",summaryAr:"فيلم ترويجي CGI ثلاثي الأبعاد فائق الواقعية أُخرج لشركة الخيال — Creative Studio بحركة كاميرا درامية ولمسات بصرية احترافية.",behanceUrl:"https://www.behance.net/gallery/246589567/CGI-Promo-Video-for-Al-Khayal-Co-Creative-Studio",accent:"#E86A0C"})
+];
+
+const BRAND_LOGOS=[
+  {file:"ADFLUXO",name:"ADFLUXO"},
+  {file:"Amazing-Media",name:"Amazing Media"},
+  {file:"COURSIQ",name:"COURSIQ"},
+  {file:"DOSTINO",name:"DOSTINO"},
+  {file:"EDIUVIA",name:"EDIUVIA"},
+  {file:"FANORA",name:"FANORA"},
+  {file:"FOOTZY",name:"FOOTZY"},
+  {file:"JUICERA",name:"JUICERA"},
+  {file:"LANGUIX",name:"LANGUIX"},
+  {file:"MAPINO",name:"MAPINO"},
+  {file:"Mawrad",name:"Mawrad"},
+  {file:"Mobita",name:"Mobita"},
+  {file:"PETZIO",name:"PETZIO"},
+  {file:"Plugsy",name:"Plugsy"},
+  {file:"TOYVIO",name:"TOYVIO"},
+  {file:"ZYORA",name:"ZYORA"}
 ];
 
 const ENGAGEMENT_STORAGE_KEY="ae_portfolio_engagement_v1";
@@ -1530,14 +1591,23 @@ document.getElementById("order-done-btn").addEventListener("click",closeOrderMod
 orderModal.addEventListener("click",(e)=>{if(e.target===orderModal)closeOrderModal(e);});
 orderForm.addEventListener("submit",(e)=>{
   e.preventDefault();
-  const name=orderNameIn.value.trim(),whatsapp=orderWaIn.value.trim(),notes=orderNotesIn.value.trim(),idx=parseInt(orderServiceSel.value,10)||0,srvObj=SERVICES_DATA[idx]||SERVICES_DATA[0];
+  const botcheckEl=orderForm.querySelector('input[name="botcheck"]');
+  if(botcheckEl&&botcheckEl.checked)return;
+  const name=sanitizeTextInput(orderNameIn.value,120,false);
+  const whatsapp=sanitizePhoneInput(orderWaIn.value);
+  const notes=sanitizeTextInput(orderNotesIn.value,600,true);
+  const idx=Math.max(0,Math.min(SERVICES_DATA.length-1,parseInt(orderServiceSel.value,10)||0));
+  const srvObj=SERVICES_DATA[idx]||SERVICES_DATA[0];
   if(!name||!whatsapp){orderError.textContent=t("order_err_required");orderError.classList.add("show");sound.playClick();return;}
   orderError.classList.remove("show");
-  const serviceTitle=currentLang==="ar"?`${srvObj.titleAr} (${srvObj.title})`:srvObj.title;
-  const waLines=currentLang==="ar"?["مرحباً أحمد السيد 👋","أرغب في طلب خدمة جديدة:",`• الاسم: ${name}`,`• رقم الواتساب: ${whatsapp}`,`• الخدمة المطلوبة: ${srvObj.titleAr}`,...(notes?[`• تفاصيل المشروع: ${notes}`]:[])]:["Hello Ahmed Elsayed 👋","I would like to order a new service:",`• Full Name: ${name}`,`• WhatsApp: ${whatsapp}`,`• Service: ${srvObj.title}`,...(notes?[`• Project Brief: ${notes}`]:[])];
+  orderError.textContent="";
+  const safeSrvTitleEn=sanitizeTextInput(srvObj.title,160,false);
+  const safeSrvTitleAr=sanitizeTextInput(srvObj.titleAr,160,false);
+  const serviceTitle=currentLang==="ar"?`${safeSrvTitleAr} (${safeSrvTitleEn})`:safeSrvTitleEn;
+  const waLines=currentLang==="ar"?["مرحباً أحمد السيد 👋","أرغب في طلب خدمة جديدة:",`• الاسم: ${name}`,`• رقم الواتساب: ${whatsapp}`,`• الخدمة المطلوبة: ${safeSrvTitleAr}`,...(notes?[`• تفاصيل المشروع: ${notes}`]:[])]:["Hello Ahmed Elsayed 👋","I would like to order a new service:",`• Full Name: ${name}`,`• WhatsApp: ${whatsapp}`,`• Service: ${safeSrvTitleEn}`,...(notes?[`• Project Brief: ${notes}`]:[])];
   const waUrl=`https://wa.me/201557087762?text=${encodeURIComponent(waLines.join("\n"))}`;
-  orderWaDirect.href=waUrl;
-  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`New Service Order — ${srvObj.title} (${name})`,from_name:"Ahmed Elsayed Portfolio",name,whatsapp,service:serviceTitle,message:notes||"No additional project notes provided."})}).catch(()=>{});
+  orderWaDirect.setAttribute("href",waUrl);
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,botcheck:false,subject:`New Service Order — ${safeSrvTitleEn} (${name})`,from_name:"Ahmed Elsayed Portfolio",name,whatsapp,service:serviceTitle,message:notes||"No additional project notes provided."})}).catch(()=>{});
   window.open(waUrl,"_blank","noopener,noreferrer");
   orderFormView.style.display="none";orderSuccess.classList.remove("show");void orderSuccess.offsetWidth;orderSuccess.classList.add("show");
   orderForm.reset();orderServiceSel.selectedIndex=idx;sound.playRoosterVoice();triggerFeatherBurst(window.innerWidth/2,window.innerHeight/2,28,true);
@@ -2103,6 +2173,30 @@ tunnelRooster.addEventListener("click",(e)=>{
 
 function attachImageFallback(img,cands,onFail){let i=0;img.onerror=()=>{i++;if(i<cands.length)img.src=cands[i];else{img.onerror=null;if(typeof onFail==="function")onFail();}};img.src=cands[0];}
 function attachVideoFallback(vid,cands){let i=0;vid.onerror=()=>{i++;if(i<cands.length){vid.src=cands[i];vid.load();vid.play().catch(()=>{});}else vid.onerror=null;};vid.src=cands[0];}
+
+const brandsLogoGrid=document.getElementById("brands-logo-grid");
+function renderBrandLogos(){
+  if(!brandsLogoGrid)return;
+  brandsLogoGrid.innerHTML="";
+  const frag=document.createDocumentFragment();
+  BRAND_LOGOS.forEach((brand,idx)=>{
+    const card=document.createElement("div");
+    card.className="brands-logo-card interactive";
+    card.style.setProperty("--i",String(idx));
+    card.title=brand.name;
+    const img=document.createElement("img");
+    img.alt=brand.name;
+    img.loading="lazy";
+    img.decoding="async";
+    const base=`assets/Brands-logos/${brand.file}`;
+    attachImageFallback(img,[`${base}.png`,`${base}.webp`,`${base}.jpg`,`${base}.svg`]);
+    card.appendChild(img);
+    frag.appendChild(card);
+  });
+  brandsLogoGrid.appendChild(frag);
+}
+renderBrandLogos();
+
 const projectsGrid=document.getElementById("projects-grid"),folderBannerWrap=document.getElementById("folder-banner-wrap");
 function buildProjectCard(proj){
   const realIdx=PROJECTS_DATA.findIndex((p)=>p.id===proj.id);
@@ -2207,7 +2301,7 @@ function openLightbox(index,fx=window.innerWidth/2,fy=window.innerHeight/2){
       attachImageFallback(img,[item.src,...(item.fallbacks||[])],()=>{
         if(item.pdfFallback){
           wrap.innerHTML="";const pdf=document.createElement("iframe");pdf.className="lightbox-pdf-frame";pdf.src=item.pdfFallback;pdf.title=titleText;pdf.loading="lazy";wrap.appendChild(pdf);
-          const bar=document.createElement("div");bar.className="lightbox-pdf-bar";bar.innerHTML=`<span style="font-weight:700;font-size:.88rem;color:var(--white-soft);">📄 ${titleText}</span>`;
+          const bar=document.createElement("div");bar.className="lightbox-pdf-bar";const lbl=document.createElement("span");lbl.style.fontWeight="700";lbl.style.fontSize=".88rem";lbl.style.color="var(--white-soft)";lbl.textContent=`📄 ${titleText}`;bar.appendChild(lbl);
           const lnk=document.createElement("a");lnk.href=item.pdfFallback;lnk.target="_blank";lnk.rel="noopener noreferrer";lnk.className="btn-primary interactive";lnk.style.padding="10px 20px";lnk.style.fontSize=".82rem";lnk.textContent=t("lb_open_pdf");
           bar.appendChild(lnk);wrap.appendChild(bar);
         }
